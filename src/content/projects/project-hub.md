@@ -1,11 +1,16 @@
 ---
 title: Project Hub
-summary: Local-first Flutter app for hierarchical project management — Project → SubProject → Feature → Step, with a schemaless, scope-aware metadata system and a three-tier field UI.
-tech: [Flutter, Dart, SQLite, Local-first]
+summary: "A Flutter app that keeps work in a four-level tree (Project, SubProject, Feature, Step) in a local SQLite database, with a schemaless, scope-aware metadata system and a three-tier field UI."
+tech: [Flutter, Dart, SQLite]
 status: public
 repo: https://github.com/CodeManEthan/project-hub
 demo: https://codemanethan.github.io/project-hub/
 screenshot: /screenshots/project-hub.png
+alt: "The project list with three sample projects, each card showing its description, progress bar, status and priority."
+try:
+  - "The demo opens empty. There's no account: whatever you add stays in your browser."
+  - "Press + at the bottom right to create a first project, then use the + on its card to add a SubProject under it."
+  - "Open Hierarchy to see the tree, and edit an item to try its fields: Add More Fields opens the rest of the catalog."
 order: 9
 ---
 
