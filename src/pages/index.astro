@@ -25,9 +25,10 @@ const description =
       </p>
       <p class="lead">
         Most of what's here I built by directing AI coding agents. The harness that makes that
-        work is the project I spend the most time on, and it's private for now. What's here is the
-        apps, tools and simulations it helped me ship.
+        work is the project I spend the most time on, and it's in early development. What's here is
+        the apps, tools and simulations it helped me ship.
       </p>
+      <p class="roles">Open to software developer and AI agent engineering roles, in Nashville or remote.</p>
       <ul class="chips" aria-label="Languages">
         <li>Python</li>
         <li>TypeScript</li>
@@ -35,11 +36,9 @@ const description =
       </ul>
       <div class="actions">
         <a class="btn primary" href="#projects">Projects</a>
-        {hasNotes ? (
-          <a class="btn" href="/notes/">Notes</a>
-        ) : (
-          <a class="btn" href="https://www.linkedin.com/in/j-ethan-plunk" target="_blank" rel="noopener">LinkedIn</a>
-        )}
+        <a class="btn" href="/Ethan-Plunk-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn" href="mailto:j.ethan.plunk@gmail.com">j.ethan.plunk@gmail.com</a>
+        {hasNotes && <a class="btn" href="/notes/">Notes</a>}
       </div>
     </div>
     {headshot && (
@@ -68,8 +67,9 @@ const description =
     <h2>About</h2>
     <p>
       I'm a software developer in Nashville. I started coding in 2023 with VBA automations in
-      Excel, using early ChatGPT as a tutor, and moved to Python, Bash and Linux in late 2024. Most
-      of what I've built since then, I built by directing coding agents.
+      Excel, using early ChatGPT as a tutor, and moved to Python, Bash and Linux in late 2024,
+      learning with Claude and ChatGPT from then on. Through 2025 I directed coding agents on some
+      of my work, and since the start of 2026 I've built everything that way.
     </p>
     <p>
       My main project is a harness for working with AI coding agents, the tooling that sits around
@@ -132,6 +132,11 @@ const description =
 
   .lead {
     color: var(--ink-soft);
+    margin-top: 0.9rem;
+  }
+
+  .roles {
+    font-weight: 500;
     margin-top: 0.9rem;
   }
 
