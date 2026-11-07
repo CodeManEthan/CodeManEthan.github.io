@@ -1,6 +1,7 @@
 // Build checks, run after `astro build`: no island on the first page, the copy
-// sweep, the contrast floors and token equality, and the preview tags on every
-// emitted page with their images present under dist/.
+// sweep, the contrast floors and token equality, the preview tags on every
+// emitted page with their images present under dist/, no noindex page in the
+// sitemap, and the image checks (alt text, referenced files, headshot sizes).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -71,6 +72,88 @@ for (const file of htmlFiles(DIST)) {
   }
 }
 console.log(`   ${pages} page(s) checked`);
+
+const attr = (tag, name) => {
+  const m = tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'));
+  return m ? (m[2] ?? m[3]) : undefined;
+};
+const decode = (s) => s
+  .replace(/&quot;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'")
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+console.log('5. sitemap and robots: no noindex page in the sitemap');
+const ROBOTS = join(DIST, 'robots.txt');
+if (!existsSync(join(DIST, 'sitemap-index.xml'))) fail('dist/sitemap-index.xml missing');
+if (!existsSync(ROBOTS)) fail('dist/robots.txt missing');
+else if (!readFileSync(ROBOTS, 'utf8').includes(`Sitemap: ${SITE}/sitemap-index.xml`)) fail(`dist/robots.txt does not name ${SITE}/sitemap-index.xml`);
+// "/" is index.html, a path ending in "/" is <path>index.html, any other path is the file itself.
+const urlToFile = (loc) => {
+  const path = decodeURIComponent(loc.slice(SITE.length));
+  if (path === '/' || path === '') return join(DIST, 'index.html');
+  return join(DIST, path.endsWith('/') ? `${path}index.html` : path);
+};
+const hasNoindex = (html) => [...html.matchAll(/<meta\b[^>]*>/gi)].some(([tag]) =>
+  (attr(tag, 'name') ?? '').toLowerCase() === 'robots'
+  && (attr(tag, 'content') ?? '').toLowerCase().split(/[\s,]+/).includes('noindex'));
+let urls = 0;
+for (const name of readdirSync(DIST).filter((n) => /^sitemap-.*\.xml$/.test(n))) {
+  const xml = readFileSync(join(DIST, name), 'utf8');
+  for (const [, loc] of xml.matchAll(/<loc>([^<]*)<\/loc>/g)) {
+    if (/^sitemap-.*\.xml$/.test(loc.slice(SITE.length + 1))) continue; // index entry
+    urls++;
+    if (!loc.startsWith(SITE + '/')) { fail(`${name}: URL not under ${SITE}: ${loc}`); continue; }
+    const file = urlToFile(loc);
+    if (!existsSync(file) || !statSync(file).isFile()) fail(`${name}: ${loc} has no file (${relative(DIST, file)})`);
+    else if (hasNoindex(readFileSync(file, 'utf8'))) fail(`${name}: ${loc} carries noindex`);
+  }
+}
+console.log(`   ${urls} URL(s) checked`);
+
+console.log('6. images: alt text, files present, headshot sizes');
+const PROJECTS = join(ROOT, 'src', 'content', 'projects');
+const titles = new Set();
+const referenced = new Set(['/Ethan-Plunk-Resume.pdf']);
+for (const name of readdirSync(PROJECTS).filter((n) => n.endsWith('.md'))) {
+  const fm = readFileSync(join(PROJECTS, name), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+  const field = (k) => {
+    const v = fm.match(new RegExp(`^${k}:[ \\t]*(.*)$`, 'm'))?.[1].trim();
+    return v ? v.replace(/^(["'])(.*)\1$/, '$2') : undefined;
+  };
+  const title = field('title');
+  if (title) titles.add(title);
+  for (const k of ['image', 'screenshot']) {
+    const v = field(k);
+    if (!v) continue;
+    if (!field('alt')) fail(`projects/${name}: has ${k} but no alt`);
+    if (v.startsWith('/')) referenced.add(v);
+  }
+}
+const scanned = [join(DIST, 'index.html'), ...htmlFiles(join(DIST, 'projects'))];
+for (const file of scanned) {
+  const html = readFileSync(file, 'utf8');
+  const rel = relative(DIST, file);
+  for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    for (const v of [attr(tag, 'src'), ...(attr(tag, 'srcset') ?? '').split(',').map((s) => s.trim().split(/\s+/)[0])]) {
+      if (v && v.startsWith('/') && !v.startsWith('//')) referenced.add(v.split(/[?#]/)[0]);
+    }
+    if (!/^<img/i.test(tag)) continue;
+    const alt = attr(tag, 'alt');
+    if (alt === undefined) continue;
+    const a = decode(alt);
+    for (const t of titles) {
+      if (a === t || a === `${t} screenshot`) fail(`${rel}: <img> alt is only a project title: "${a}"`);
+    }
+  }
+}
+for (const p of referenced) {
+  if (!existsSync(join(DIST, decodeURIComponent(p)))) fail(`referenced file not in dist: ${p}`);
+}
+for (const [file, limit] of [['headshot.webp', 100_000], ['headshot-sm.webp', 30_000]]) {
+  const p = join(DIST, file);
+  if (!existsSync(p)) fail(`dist/${file} missing`);
+  else if (statSync(p).size >= limit) fail(`dist/${file} is ${statSync(p).size} bytes, limit ${limit}`);
+}
+console.log(`   ${referenced.size} file(s), ${scanned.length} page(s) checked`);
 
 console.log(failures ? `\ncheck: ${failures} failure(s)` : '\ncheck: all green');
 process.exit(failures ? 1 : 0);

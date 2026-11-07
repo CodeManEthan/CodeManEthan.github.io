@@ -2,11 +2,19 @@
 import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://codemanethan.github.io',
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({
+      // /notes/ is built with noindex until the first note ships. Whoever ships
+      // it removes this filter and the noindex together.
+      filter: (page) => !page.startsWith('https://codemanethan.github.io/notes/'),
+    }),
+  ],
   // The old days archive URL; the page lives under /genesis/ now.
   redirects: { '/days': '/genesis/days/' },
   vite: {
