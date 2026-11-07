@@ -16,7 +16,7 @@ A small piece of agent infrastructure built on one idea: separate the **record**
 
 Polling loops burn tokens. Push transports drop messages. And a notification channel is an instruction channel to anyone who can forge a message. Splitting the record from the bell answers all three problems, and the split is small enough to adopt in any agent system.
 
-## Design
+## How it works
 
 - **Atomic writes** — messages are written with write-then-rename so a reader never sees a partial record.
 - **Transport-agnostic** — bells are pluggable; the reference implementation ships console, file-wake, and Discord bells.

@@ -18,10 +18,6 @@ The demo at [docist-production.up.railway.app](https://docist-production.up.rail
 
 Docist (formerly "PDF Merger") is a self-hosted document toolkit that grew from one merge page into six browser tools and a versioned REST API: Merge & Convert, Convert Files, Page Tools, Print Prep, Export, and Watermark & Security. Non-PDF inputs — Markdown, Word documents, spreadsheets, HTML, SVG, and a dozen image formats — are converted automatically on the way in.
 
-## Plugin architecture
-
-Converters (`anything → PDF`) and transforms (`anything → anything`) are auto-discovered modules — adding a format means dropping in one file, no registry to edit. When no direct transform exists, the registry pivots through PDF automatically, so `DOCX → PNG` works without anyone writing it.
-
 ## Highlights
 
 - **Page thumbnails throughout** — every PDF in the merge list shows its first page, and Page Tools renders a clickable grid of the whole document that fills the page-range box for you.
@@ -29,3 +25,7 @@ Converters (`anything → PDF`) and transforms (`anything → anything`) are aut
 - **OCR** — make scanned PDFs searchable via OCRmyPDF/Tesseract, or extract text straight from images.
 - **Hardened for deployment** — optional login gate, per-IP rate limiting, magic-byte content sniffing on uploads, traversal-proof downloads, and per-request temp directories.
 - **767 tests** — 559 backend (pytest) and 208 frontend (`node:test`), covering every converter, transform, route and hardening rule.
+
+## How it works
+
+Converters (`anything → PDF`) and transforms (`anything → anything`) are auto-discovered modules — adding a format means dropping in one file, no registry to edit. When no direct transform exists, the registry pivots through PDF automatically, so `DOCX → PNG` works without anyone writing it.

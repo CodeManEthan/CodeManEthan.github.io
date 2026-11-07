@@ -13,7 +13,7 @@ order: 9
 
 Project Hub organizes work as a four-level tree — Projects contain SubProjects, which contain Features, which contain Steps — and describes each item with exactly the fields it needs. Everything lives in a local SQLite database: no backend, no account, no network dependency. It runs as a desktop app and in the browser (sqlite compiled to wasm, persisted in IndexedDB).
 
-## The metadata system
+## How it works
 
 The heart of the app: each item carries a free-form metadata map serialized to a single JSON column, so adding a new kind of field never changes the database schema.
 
@@ -21,7 +21,5 @@ The heart of the app: each item carries a free-form metadata map serialized to a
 - **Scope-based organization** — a field can be global or scoped to specific hierarchy levels: deadlines surface at the planning levels, hour estimates at the execution levels.
 - **Three-tier field UI** — every field is Default (always visible), Starred (one tap away), or Available (collapsed until requested), so forms stay short without hiding anything.
 - **Context-aware validation** — type checks plus cross-field warnings like "progress is 100% but status isn't Completed".
-
-## Engineering notes
 
 Strict adjacent-only hierarchy nesting enforced everywhere, comprehensive undo/redo with recovery, an 89-test suite, and an atomic-phase development process: every phase does exactly one thing and leaves the app working.

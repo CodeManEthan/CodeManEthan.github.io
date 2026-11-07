@@ -20,6 +20,6 @@ kdoitall automates workspace management on KDE Plasma. Define a workspace as a c
 - **Custom launch functions** — per-application launch behavior through an app-definitions system.
 - **Database-driven state** — SQLite-backed tracking of workspaces, applications, and window state.
 
-## Engineering notes
+## How it works
 
 Built as a disciplined Bash project: versioned releases with a changelog, a test suite, contribution guidelines, and a documented architecture — proof that shell projects can be maintainable software, not just scripts.

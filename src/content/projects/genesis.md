@@ -21,26 +21,6 @@ rise. Nothing is stored and nothing is downloaded — give the same date to any
 browser on earth and you get the same valley at the same hour, down to the
 cart on the bridge.
 
-## How it works
-
-The valley is not stored anywhere. Today's date is hashed into a seed, the seed
-generates the terrain, the river, the roads and every building the day will
-contain, and a timeline paces that build across twenty-four hours. Nothing is
-downloaded and nothing is remembered: give the same date to any browser on
-earth and you get the same valley, at the same hour, down to the cart on the
-bridge.
-
-Because the clock is your clock, the world you land on is the world your day
-has got to. Scrub it to watch the whole day in a few seconds, raise the `pace`
-to see how much more the same twenty-four hours could have held, or stay until
-midnight: the light goes, and the next date's valley comes up in its place on
-one house.
-
-The towns are the world's own. Their names come out of the same seed as their
-streets, and they are deliberately *not* project markers. I would rather the
-front door be a place than a diagram. The projects have
-[a list of their own](/#projects), where a link is a link.
-
 ## Highlights
 
 - **The world is a pure function** — `world = f(seed, t)`. Every consequence
@@ -60,6 +40,26 @@ front door be a place than a diagram. The projects have
 - **Harness-verified determinism** — invariant sweeps across hundreds of
   seeds and a timeline suite of 60+ cases gate every change; paused-state
   screenshot diffing catches unintended pixel drift.
+
+## How it works
+
+The valley is not stored anywhere. Today's date is hashed into a seed, the seed
+generates the terrain, the river, the roads and every building the day will
+contain, and a timeline paces that build across twenty-four hours. Nothing is
+downloaded and nothing is remembered: give the same date to any browser on
+earth and you get the same valley, at the same hour, down to the cart on the
+bridge.
+
+Because the clock is your clock, the world you land on is the world your day
+has got to. Scrub it to watch the whole day in a few seconds, raise the `pace`
+to see how much more the same twenty-four hours could have held, or stay until
+midnight: the light goes, and the next date's valley comes up in its place on
+one house.
+
+The towns are the world's own. Their names come out of the same seed as their
+streets, and they are deliberately *not* project markers. I would rather the
+front door be a place than a diagram. The projects have
+[a list of their own](/#projects), where a link is a link.
 
 ## Status
 
