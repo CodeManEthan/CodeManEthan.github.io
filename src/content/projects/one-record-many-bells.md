@@ -1,9 +1,11 @@
 ---
 title: One Record, Many Bells
-summary: Durable agent-to-agent communication in a few hundred lines of stdlib Python — atomic file mailboxes as the record, pluggable notifications as the bell.
-tech: [Python, stdlib-only, Agent infrastructure, Discord]
+summary: "Durable agent-to-agent messaging in stdlib Python: each message is one atomically written file in the recipient's inbox (the record), and every transport is only a bell telling the agent to check its inbox. Demoed at AI Tinkerers Nashville, July 2026."
+tech: [Python, Discord]
 status: public
 repo: https://github.com/CodeManEthan/one-record-many-bells
+image: /images/one-record-many-bells.png
+alt: "A diagram: three bells, labelled console, file wake and Discord, each with a dashed arrow pointing at the same inbox file, msg.json, which is labelled the record."
 featured: true
 order: 6
 ---
@@ -21,4 +23,4 @@ Polling loops burn tokens. Push transports drop messages. And a notification cha
 - **Atomic writes** — messages are written with write-then-rename so a reader never sees a partial record.
 - **Transport-agnostic** — bells are pluggable; the reference implementation ships console, file-wake, and Discord bells.
 - **Trust boundary** — agents act only on the record in their mailbox, never on the text of a notification, which closes the forged-instruction hole.
-- **Stdlib only** — no dependencies; the whole pattern is a few hundred lines you can read in one sitting.
+- **Stdlib only** — the Python package has no dependencies, and the inbox module at its core is short enough to read in one sitting.
