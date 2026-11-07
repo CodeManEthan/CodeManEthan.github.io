@@ -6,7 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const hasNotes = (await getCollection('notes', ({ data }) => !data.draft)).length > 0;
-const headshot = fs.existsSync('public/headshot.png');
+const headshot = fs.existsSync('public/headshot.webp') && fs.existsSync('public/headshot-sm.webp');
 
 const title = 'Ethan Plunk · Software developer, Nashville';
 const description =
@@ -43,7 +43,10 @@ const description =
     </div>
     {headshot && (
       <div class="hero-photo">
-        <img src="/headshot.png" alt="Ethan Plunk" width="340" height="425" />
+        <picture>
+          <source media="(max-width: 820px)" srcset="/headshot-sm.webp" width="240" height="300" />
+          <img src="/headshot.webp" alt="Ethan Plunk" width="340" height="425" />
+        </picture>
       </div>
     )}
   </section>
@@ -84,6 +87,7 @@ const description =
   </section>
 
   <section class="contact" aria-label="Contact">
+    <p>I stream some of the work on Twitch.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:j.ethan.plunk@gmail.com">j.ethan.plunk@gmail.com</a>
       <a class="btn" href="https://github.com/CodeManEthan" target="_blank" rel="noopener">GitHub</a>
@@ -205,10 +209,17 @@ const description =
     .hero {
       flex-direction: column;
       align-items: flex-start;
+      gap: 1.3rem;
       padding-top: 2.6rem;
     }
+    /* The photo moves above the kicker and shrinks; the picture swaps to the small file. */
     .hero-photo {
-      display: none;
+      order: -1;
+    }
+    .hero-photo img {
+      width: 120px;
+      height: 150px;
+      border-radius: 10px;
     }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
