@@ -55,6 +55,10 @@ const description =
       Live demos where there's a demo, source where the source is mine to give, and write-ups for
       the work that stays private.
     </p>
+    <p class="start">
+      Short on time? <a href="/projects/ludicrous/">Run Ludicrous</a>, then{' '}
+      <a href="/genesis/">open the Genesis valley</a>.
+    </p>
     <div class="grid">
       {projects.map((project) => <ProjectCard project={project} />)}
     </div>
@@ -163,8 +167,14 @@ const description =
 
   .section-line {
     color: var(--ink-soft);
-    margin: 0.5rem 0 1.4rem;
+    margin: 0.5rem 0 0.6rem;
     max-width: 46rem;
+  }
+
+  .start {
+    margin: 0 0 1.4rem;
+    max-width: 46rem;
+    font-weight: 500;
   }
 
   .grid {
