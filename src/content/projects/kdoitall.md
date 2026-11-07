@@ -1,11 +1,13 @@
 ---
 title: kdoitall
-summary: KDE Plasma workspace automation — define a workspace once, then open and arrange every application across screens and virtual desktops with one command.
-tech: [Bash, SQLite, KDE Plasma, Wayland, X11]
+summary: One command opens a whole KDE Plasma workspace, with every app on its own screen, desktop and tile.
+tech: [Bash, Python, SQLite, KDE Plasma, Wayland]
 status: public
 repo: https://github.com/CodeManEthan/kdoitall
+screenshot: /screenshots/kdoitall.png
+alt: "The end of a kdoitall workspace open demo run: a calculator, a terminal showing the command, and a character map, each tiled into its place on the screen."
 featured: true
-order: 7
+order: 6
 ---
 
 ## Overview
@@ -14,7 +16,8 @@ kdoitall automates workspace management on KDE Plasma. Define a workspace as a c
 
 ## Highlights
 
-- **Multi-screen, multi-desktop** — place windows on specific screens and virtual desktops, on both Wayland and X11.
+- **Multi-screen, multi-desktop** — place windows on specific screens and virtual desktops.
+- **Finds its own windows** — each launch snapshots the open windows before and after, so the new window is found by elimination, and a one-time profiling run learns each app's splash-screen behavior.
 - **28 window position presets** — fullscreen, halves, thirds, quadrants, and finer splits via config.
 - **Application registry** — auto-detects installed applications from `.desktop` files.
 - **Custom launch functions** — per-application launch behavior through an app-definitions system.
@@ -23,3 +26,7 @@ kdoitall automates workspace management on KDE Plasma. Define a workspace as a c
 ## How it works
 
 Built as a disciplined Bash project: versioned releases with a changelog, a test suite, contribution guidelines, and a documented architecture — proof that shell projects can be maintainable software, not just scripts.
+
+## Status
+
+v0.2. Tested on Fedora, Plasma 6, Wayland; X11 and Plasma 5 should work but are untested.

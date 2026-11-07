@@ -10,7 +10,7 @@ alt: "A six-player War game paused at round 175 of 258: the playback controls, t
 try:
   - "Leave the game on War, set Players to 1,000 and Decks to 20 (every player needs a card), and press Simulate. Then play the game back or drag the scrubber."
   - "Switch to Blackjack and Batch, set Seats as high as 200 (200 seats need 16 decks or more), and press Run batch to see EV per hand by strategy."
-order: 4
+order: 2
 ---
 
 ## Overview

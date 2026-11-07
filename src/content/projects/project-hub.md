@@ -11,7 +11,7 @@ try:
   - "The demo opens empty. There's no account: whatever you add stays in your browser."
   - "Press + at the bottom right to create a first project, then use the + on its card to add a SubProject under it."
   - "Open Hierarchy to see the tree, and edit an item to try its fields: Add More Fields opens the rest of the catalog."
-order: 9
+order: 8
 ---
 
 ## Overview

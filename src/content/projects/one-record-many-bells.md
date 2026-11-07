@@ -7,7 +7,7 @@ repo: https://github.com/CodeManEthan/one-record-many-bells
 image: /images/one-record-many-bells.png
 alt: "A diagram: three bells, labelled console, file wake and Discord, each with a dashed arrow pointing at the same inbox file, msg.json, which is labelled the record."
 featured: true
-order: 6
+order: 5
 ---
 
 ## Overview
