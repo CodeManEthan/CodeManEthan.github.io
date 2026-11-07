@@ -8,7 +8,7 @@ demo: https://docist-production.up.railway.app
 screenshot: /screenshots/docist.png
 alt: "The Merge & Convert page with four files queued in order, two PDFs, a Markdown file and a PNG image, and Add page numbers ticked."
 try:
-  - "Open the live demo. Its sign-in page prints the shared demo password (docist-demo-4c9fd6) and fills it in: press Sign in."
+  - "Open the live demo. Its sign-in page shows the shared demo password and fills it in: press Sign in."
   - "On Merge, add a mix of PDFs, Word or Markdown files and images, then press Merge Files to get one PDF with page numbers."
   - "Open Page Tools, add a PDF, and click pages in its thumbnail grid to fill the page ranges box, then extract, rotate or split them."
 featured: true
