@@ -29,4 +29,4 @@ Built as a disciplined Bash project: versioned releases with a changelog, a test
 
 ## Status
 
-v0.2. Tested on Fedora, Plasma 6, Wayland; X11 and Plasma 5 should work but are untested.
+v0.2.2. Tested on Fedora, Plasma 6, Wayland; X11 and Plasma 5 should work but are untested.

@@ -6,10 +6,10 @@ status: public
 repo: https://github.com/CodeManEthan/ludicrous
 demo: https://ludicrous-production-6bdb.up.railway.app
 screenshot: /screenshots/ludicrous.png
-alt: "A six-player War game paused at round 175 of 258: the playback controls, the card each player turned over, and a chart of every player's card count over time."
+alt: "A 1,000-player War game playing back: a chart of the current leaders' card counts over time, the card each player still in turned over, and a strip of the players already out."
 try:
-  - "Leave the game on War, set Players to 1,000 and Decks to 20 (every player needs a card), and press Simulate. Then play the game back or drag the scrubber."
-  - "Switch to Blackjack and Batch, set Seats as high as 200 (200 seats need 16 decks or more), and press Run batch to see EV per hand by strategy."
+  - "The demo opens on Ludicrous War, 1,000 players simulated in your browser, and starts playing it back. Drag the scrubber or press Highlights, then press 1,000 × 1,000 to watch the engine work through the biggest War game the form allows."
+  - "Press Blackjack strategy showdown. It runs every strategy in one batch and charts what each one wins or loses per hand. Basic strategy comes closest to break-even."
 order: 2
 ---
 
@@ -24,4 +24,4 @@ Ludicrous takes games meant for a kitchen table and expands them far beyond what
 - **Video-style playback** — play/pause, a speed control, a scrubber, single-round stepping, and "pause on eliminations", with real card faces and a card-count chart you can click to seek.
 - **Batch statistics** — thousands of games in parallel across CPU cores; histograms of game lengths, wins by seat, and outlier games you can replay card by card from their seed.
 - **Reproducible** — seeded RNG makes every game shareable as a URL; recordings export as JSON from the CLI and import in the browser.
-- **Rust core** — batch runs and in-browser War use a Rust core compiled to WebAssembly.
+- **Rust core** — War runs on a Rust core, compiled to WebAssembly in the browser and to a native binary for batches.

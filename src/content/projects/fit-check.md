@@ -4,6 +4,13 @@ summary: "Tells a donor whether surplus medical equipment will work at a specifi
 tech: [Python, FastAPI, SQLAlchemy, MySQL, OCI Generative AI]
 status: public
 repo: https://github.com/CodeManEthan/hacktn-fit-check
+demo: https://fitcheck.care
+screenshot: /screenshots/fit-check.png
+alt: "Fit-Check's worked example: a DeVilbiss 525KS that can ship to the Ugandan clinic if a voltage stabilizer goes with it, and a 525DS marked Do not ship because it is rated for 60 Hz and the clinic's grid is 50 Hz."
+try:
+  - "Open the live demo and press See a worked example. A district hospital in Uganda needs an oxygen concentrator, and the page screens every donated one against its power, climate and supplies."
+  - "Compare the verdicts: one can ship if a voltage stabilizer goes with it, one is built for the wrong grid frequency, and one needs answers first. Open the DeVilbiss 525KS to see each check's finding, the fix and where the fact came from."
+  - "On that page, press Generate handover packet. The packet has a quick start and care schedule from the maker's manual, each line citing its page, and the paperwork Uganda asks for."
 featured: true
 order: 1
 ---
