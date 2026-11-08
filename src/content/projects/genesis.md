@@ -44,7 +44,7 @@ streets, and they are deliberately *not* project markers. The projects have
   identical; paused renders are pixel-deterministic.
 - **Self-pacing timeline** — a bisection search tunes the day's tempo so the
   last roof lands in the final hours of the evening on any map size, from a
-  quarter-scale hamlet pair to sixteen towns.
+  pair of hamlets to a valley full of towns.
 - **Subset stability** — raising the world's pace generates the full large
   roster and trims it, so the same seed at a higher pace keeps identical
   terrain and founding towns and simply builds more.
