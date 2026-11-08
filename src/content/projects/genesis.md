@@ -52,8 +52,8 @@ streets, and they are deliberately *not* project markers. The projects have
   types (storms, eclipses, floods), wildlife, boats, prospectors and
   festivals, all inside a hard render budget of ~4 ms per frame, enforced by
   a performance harness.
-- **Harness-verified determinism** — invariant sweeps across hundreds of
-  seeds and a timeline suite of 60+ cases gate every change; paused-state
+- **Harness-verified determinism** — invariant sweeps across many
+  seeds and a timeline suite gate every change; paused-state
   screenshot diffing catches unintended pixel drift.
 
 ## Status

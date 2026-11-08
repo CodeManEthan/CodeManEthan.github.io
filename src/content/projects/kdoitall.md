@@ -18,7 +18,7 @@ kdoitall automates workspace management on KDE Plasma. Define a workspace as a c
 
 - **Multi-screen, multi-desktop** — place windows on specific screens and virtual desktops.
 - **Finds its own windows** — each launch snapshots the open windows before and after, so the new window is found by elimination, and a one-time profiling run learns each app's splash-screen behavior.
-- **28 window position presets** — fullscreen, halves, thirds, quadrants, and finer splits via config.
+- **Window position presets** — fullscreen, halves, thirds, quadrants, and finer splits via config.
 - **Application registry** — auto-detects installed applications from `.desktop` files.
 - **Custom launch functions** — per-application launch behavior through an app-definitions system.
 - **Database-driven state** — SQLite-backed tracking of workspaces, applications, and window state.

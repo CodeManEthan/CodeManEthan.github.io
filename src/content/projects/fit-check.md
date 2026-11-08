@@ -1,6 +1,6 @@
 ---
 title: Fit-Check
-summary: "Tells a donor whether surplus medical equipment will work at a specific clinic: a model reads the device, and fifteen checks written in code judge it against the clinic's power, climate, supplies and import rules. Built at HackTN 2026, where it placed 6th of 37."
+summary: "Tells a donor whether surplus medical equipment will work at a specific clinic: a model reads the device, and checks written in code judge it against the clinic's power, climate, supplies and import rules. Built at HackTN 2026, where it placed 6th of 37."
 tech: [Python, FastAPI, SQLAlchemy, MySQL, OCI Generative AI]
 status: public
 repo: https://github.com/CodeManEthan/hacktn-fit-check

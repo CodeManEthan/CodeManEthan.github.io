@@ -27,4 +27,4 @@ The heart of the app: each item carries a free-form metadata map serialized to a
 - **Three-tier field UI** — every field is Default (always visible), Starred (one tap away), or Available (collapsed until requested), so forms stay short without hiding anything.
 - **Context-aware validation** — type checks plus cross-field warnings like "progress is 100% but status isn't Completed".
 
-Strict adjacent-only hierarchy nesting enforced everywhere, comprehensive undo/redo with recovery, an 89-test suite, and an atomic-phase development process: every phase does exactly one thing and leaves the app working.
+Strict adjacent-only hierarchy nesting enforced everywhere, comprehensive undo/redo with recovery, a test suite, and an atomic-phase development process: every phase does exactly one thing and leaves the app working.
