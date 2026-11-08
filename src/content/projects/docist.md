@@ -1,14 +1,14 @@
 ---
 title: Docist
-summary: "A self-hosted document toolkit: merge PDFs with automatic conversion of ~19 input formats, convert files between ~150 format pairs, page tools, OCR, watermarking and AES-256 password protection, in six browser tools plus a REST API."
+summary: "A self-hosted document toolkit: build one PDF packet from files of any kind, merge and convert documents and images, edit and split pages, OCR, watermarking and AES-256 password protection, in browser tools and a REST API."
 tech: [Python, Flask, JavaScript, Tesseract OCR]
 status: public
 repo: https://github.com/CodeManEthan/docist
 demo: https://docist-production.up.railway.app
 screenshot: /screenshots/docist.png
-alt: "The Merge & Convert page with four files queued in order, two PDFs, a Markdown file and a PNG image, and Add page numbers ticked."
+alt: "The Packet Builder with a cover page and three sample files: a Markdown note's page sits between a PDF report's two pages, and the outline beside them lists the packet in that order."
 try:
-  - "Open the live demo. Its sign-in page shows the shared demo password and fills it in: press Sign in."
+  - "Open the live demo; no account needed. On Packet Builder, add a few files of any kind, press All pages, drag a page from one file into another, and build one PDF."
   - "On Merge, add a mix of PDFs, Word or Markdown files and images, then press Merge Files to get one PDF with page numbers."
   - "Open Page Tools, add a PDF, and click pages in its thumbnail grid to fill the page ranges box, then extract, rotate or split them."
 featured: true
@@ -17,14 +17,15 @@ order: 4
 
 ## Overview
 
-Docist is a self-hosted document toolkit that grew from one merge page into six browser tools and a versioned REST API: Merge & Convert, Convert Files, Page Tools, Print Prep, Export, and Watermark & Security. Non-PDF inputs — Markdown, Word documents, spreadsheets, HTML, SVG, and a dozen image formats — are converted automatically on the way in.
+Docist is a self-hosted document toolkit that grew from one merge page into a set of browser tools and a versioned REST API: Packet Builder, Merge & Convert, Convert Files, Page Tools, Print Prep, Export, and Watermark & Security. Non-PDF inputs — Markdown, Word documents, spreadsheets, HTML, SVG, and common image formats — are converted automatically on the way in. Anyone can use the demo without an account, within a daily limit; an email account raises the limit and adds API keys.
 
 ## Highlights
 
-- **Page thumbnails throughout** — every PDF in the merge list shows its first page, and Page Tools renders a clickable grid of the whole document that fills the page-range box for you.
+- **Packet Builder** — files of any kind become one PDF: expand them into pages, drag pages from one file into another, and add a cover, section dividers, a linked contents page and bookmarks.
+- **Page thumbnails throughout** — the Packet Builder can show every page of every file, every PDF in the merge list shows its first page, and Page Tools renders a clickable grid of the whole document that fills the page-range box for you.
 - **Duplex-friendly merging** — automatic page numbering, bookmarks per source file, and blank-page insertion so every document starts on the front of a sheet.
 - **OCR** — make scanned PDFs searchable via OCRmyPDF/Tesseract, or extract text straight from images.
-- **Hardened for deployment** — per-IP rate limiting, magic-byte content sniffing on uploads, traversal-proof downloads, and per-request temp directories.
+- **Hardened for deployment** — CSRF protection, per-IP rate limiting, magic-byte content sniffing on uploads, traversal-proof downloads, and each tool's work in its own capped process.
 
 ## How it works
 

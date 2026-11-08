@@ -22,7 +22,7 @@ A full-stack personal finance application for tracking accounts, transactions, a
 
 - **Clean API boundary** — the Flask backend exposes a JSON API consumed by the React app, so either side can evolve independently.
 - **Environment-driven config** — development, testing, and production configs selected by environment variables, with SQLite for local development and a production database in deployment.
-- **Tested** — 2,041 backend tests (pytest) and 1,139 frontend tests (Vitest), plus 186 end-to-end tests that drive the app in a browser (Playwright).
+- **Tested** — backend tests in pytest, frontend tests in Vitest, and end-to-end tests that drive the app in a browser with Playwright.
 - **Containerized** — one `docker compose up` brings up the full stack.
 
 ## Status

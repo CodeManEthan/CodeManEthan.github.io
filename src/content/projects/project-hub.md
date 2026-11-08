@@ -22,7 +22,7 @@ Project Hub organizes work as a four-level tree — Projects contain SubProjects
 
 The heart of the app: each item carries a free-form metadata map serialized to a single JSON column, so adding a new kind of field never changes the database schema.
 
-- **A curated field catalog** — fourteen typed, validated fields ship out of the box (deadline, priority, difficulty, progress, dependencies, and more).
+- **A curated field catalog** — typed, validated fields ship out of the box (deadline, priority, difficulty, progress, dependencies, and more).
 - **Scope-based organization** — a field can be global or scoped to specific hierarchy levels: deadlines surface at the planning levels, hour estimates at the execution levels.
 - **Three-tier field UI** — every field is Default (always visible), Starred (one tap away), or Available (collapsed until requested), so forms stay short without hiding anything.
 - **Context-aware validation** — type checks plus cross-field warnings like "progress is 100% but status isn't Completed".
