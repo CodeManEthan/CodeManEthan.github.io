@@ -11,7 +11,7 @@ try:
   - "Drag the time slider to watch the whole day build in a few seconds, from one house at midnight to towns by evening."
   - "Press pace to see how much more the same day could have held."
 featured: true
-order: 7
+order: 6
 ---
 
 ## Overview

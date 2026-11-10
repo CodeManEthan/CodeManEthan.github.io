@@ -85,7 +85,6 @@ It loads `/` and every project page at 360, 390, 820 and 1440 wide, and fails on
 
 - `check.mjs`, `check-copy.mjs`, `contrast.py`, `brand.py`: the build checks above. `brand.py` holds the palette and faces once.
 - `phone-check.mjs`: the phone check above.
-- `draw-one-record.mjs`: draws the One Record, Many Bells diagram from the colour tokens in `Base.astro`, writing `public/images/one-record-many-bells.svg` and a 1600x900 PNG next to it. Run it again after a palette change.
 - `make_og.py`: the default preview image (`public/og/default.png`) and the draft entries' card images.
 - `make_contours.mjs`: the contour background trial's `public/bg/contour.svg`.
 - `screenshot.mjs`, `screenshot-zoom.mjs`: puppeteer screenshots of a dev server on `localhost:4321`.
