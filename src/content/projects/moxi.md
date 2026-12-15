@@ -8,7 +8,7 @@ screenshot: /screenshots/moxi.png
 alt: "Moxi's card: the wordmark and its one-line description, the two commands that clone and set it up, and a grid of modules (comms, memory, launcher, rounds, connector, cache, usage, machines, secrets), each with a line on what it does."
 group: selected
 order: 1
-kind: Open source
+kind: Open source · in development
 year: "2026"
 role: Creator · open source
 ---
