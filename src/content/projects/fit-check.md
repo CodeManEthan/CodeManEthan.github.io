@@ -16,7 +16,7 @@ order: 3
 kind: Hackathon
 year: "2026"
 role: "My idea · built the final version"
-note: "Placed 6th of 37 at HackTN 2026"
+note: "Placed in the top six at HackTN 2026"
 ---
 
 ## Overview

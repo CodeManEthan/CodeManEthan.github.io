@@ -7,6 +7,7 @@ SURFACE = "#F5F5F3"   # About band, screenshot mats, Try this box
 INK = "#15171A"       # body text, headings, the running-head rule, outlined button borders
 MUTED = "#5B6168"     # roles, tech lines, nav, footer
 RULE = "#E3E3DF"      # hairlines and frame borders (decorative, never the only cue)
+SHOT_EDGE = "#CBCBC5" # the hairline round a screenshot, so a white page in it keeps its edge
 ACCENT = "#1F3A8A"    # the primary button, link hover, focus ring
 ACCENT_HOVER = "#172C6B"  # the primary button on hover
 PRESS = "#F0F2F8"     # an outlined button's background on hover
@@ -18,6 +19,7 @@ TOKENS = {
     "--ink": INK,
     "--muted": MUTED,
     "--rule": RULE,
+    "--shot-edge": SHOT_EDGE,
     "--accent": ACCENT,
     "--accent-hover": ACCENT_HOVER,
     "--press": PRESS,
