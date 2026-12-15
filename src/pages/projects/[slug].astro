@@ -15,7 +15,8 @@ const screenshot =
     ? project.data.screenshot
     : undefined;
 const art = image ?? screenshot;
-const alt = image ? title : `${title} screenshot`;
+const alt = project.data.alt ?? (image ? title : `${title} screenshot`);
+const steps = project.data.try ?? [];
 const isGenesis = project.id === 'genesis';
 const { Content } = await render(project);
 ---
@@ -34,14 +35,22 @@ const { Content } = await render(project);
           <a href={repo} target="_blank" rel="noopener">Source</a>
         )}
         {isGenesis ? (
-          <a href="/genesis/">Open the valley</a>
+          <a href="/genesis/">Live demo</a>
         ) : (
           demo && <a href={demo} target="_blank" rel="noopener">Live demo</a>
         )}
-        {status === 'private' && <span class="badge">Private</span>}
+        {status === 'private' && <span class="private">Source private</span>}
         {status === 'soon' && <span class="badge">Coming soon</span>}
       </div>
     </div>
+    {steps.length > 0 && (
+      <section class="try" aria-labelledby="try-title">
+        <h2 id="try-title">Try this</h2>
+        <ol>
+          {steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </section>
+    )}
     {art && <img class="shot" src={art} alt={alt} width="1600" height="900" />}
     <div class="body">
       <Content />
@@ -88,6 +97,37 @@ const { Content } = await render(project);
     flex-wrap: wrap;
     align-items: center;
     font-weight: 500;
+  }
+
+  .private {
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .try {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .try h2 {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .try ol {
+    margin: 0 0 0 1.3rem;
+  }
+
+  .try li {
+    margin-bottom: 0.3rem;
+  }
+
+  .try li:last-child {
+    margin-bottom: 0;
   }
 
   .badge {

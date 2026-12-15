@@ -1,31 +1,32 @@
 ---
 title: Docist
-summary: Self-hosted document toolkit — merge PDFs with automatic conversion of ~19 input formats, convert files between ~150 format pairs, page tools, OCR, watermarking and AES-256 password protection, in six browser tools plus a REST API.
-tech: [Python, Flask, JavaScript, Tesseract OCR, Plugin architecture]
+summary: "A self-hosted document toolkit: build one PDF packet from files of any kind, merge and convert documents and images, edit and split pages, OCR, watermarking and AES-256 password protection, in browser tools and a REST API."
+tech: [Python, Flask, JavaScript, Tesseract OCR]
 status: public
 repo: https://github.com/CodeManEthan/docist
 demo: https://docist-production.up.railway.app
 screenshot: /screenshots/docist.png
+alt: "The Packet Builder with a cover page and three sample files: a Markdown note's page sits between a PDF report's two pages, and the outline beside them lists the packet in that order."
+try:
+  - "Open the live demo; no account needed. On Packet Builder, add a few files of any kind, press All pages, drag a page from one file into another, and build one PDF."
+  - "On Merge, add a mix of PDFs, Word or Markdown files and images, then press Merge Files to get one PDF with page numbers."
+  - "Open Page Tools, add a PDF, and click pages in its thumbnail grid to fill the page ranges box, then extract, rotate or split them."
 featured: true
-order: 5
+order: 4
 ---
-
-## Live demo
-
-The demo at [docist-production.up.railway.app](https://docist-production.up.railway.app) sits behind a shared password — `docist-demo-4c9fd6` — to keep the converter from becoming a free public utility. Log in and try it with any files you like.
 
 ## Overview
 
-Docist (formerly "PDF Merger") is a self-hosted document toolkit that grew from one merge page into six browser tools and a versioned REST API: Merge & Convert, Convert Files, Page Tools, Print Prep, Export, and Watermark & Security. Non-PDF inputs — Markdown, Word documents, spreadsheets, HTML, SVG, and a dozen image formats — are converted automatically on the way in.
-
-## Plugin architecture
-
-Converters (`anything → PDF`) and transforms (`anything → anything`) are auto-discovered modules — adding a format means dropping in one file, no registry to edit. When no direct transform exists, the registry pivots through PDF automatically, so `DOCX → PNG` works without anyone writing it.
+Docist is a self-hosted document toolkit that grew from one merge page into a set of browser tools and a versioned REST API: Packet Builder, Merge & Convert, Convert Files, Page Tools, Print Prep, Export, and Watermark & Security. Non-PDF inputs — Markdown, Word documents, spreadsheets, HTML, SVG, and common image formats — are converted automatically on the way in. Anyone can use the demo without an account, within a daily limit; an email account raises the limit and adds API keys.
 
 ## Highlights
 
-- **Page thumbnails throughout** — every PDF in the merge list shows its first page, and Page Tools renders a clickable grid of the whole document that fills the page-range box for you.
+- **Packet Builder** — files of any kind become one PDF: expand them into pages, drag pages from one file into another, and add a cover, section dividers, a linked contents page and bookmarks.
+- **Page thumbnails throughout** — the Packet Builder can show every page of every file, every PDF in the merge list shows its first page, and Page Tools renders a clickable grid of the whole document that fills the page-range box for you.
 - **Duplex-friendly merging** — automatic page numbering, bookmarks per source file, and blank-page insertion so every document starts on the front of a sheet.
 - **OCR** — make scanned PDFs searchable via OCRmyPDF/Tesseract, or extract text straight from images.
-- **Hardened for deployment** — optional login gate, per-IP rate limiting, magic-byte content sniffing on uploads, traversal-proof downloads, and per-request temp directories.
-- **767 tests** — 559 backend (pytest) and 208 frontend (`node:test`), covering every converter, transform, route and hardening rule.
+- **Hardened for deployment** — CSRF protection, per-IP rate limiting, magic-byte content sniffing on uploads, traversal-proof downloads, and each tool's work in its own capped process.
+
+## How it works
+
+Converters (`anything → PDF`) and transforms (`anything → anything`) are auto-discovered modules — adding a format means dropping in one file, no registry to edit. When no direct transform exists, the registry pivots through PDF automatically, so `DOCX → PNG` works without anyone writing it.

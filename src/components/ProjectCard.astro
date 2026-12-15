@@ -9,8 +9,9 @@ const { project } = Astro.props;
 const { title, summary, tech, status, repo, demo, image, screenshot } = project.data;
 const detailUrl = `/projects/${project.id}/`;
 const art = image ?? screenshot;
-const alt = image ? title : `${title} screenshot`;
+const alt = project.data.alt ?? (image ? title : `${title} screenshot`);
 const isGenesis = project.id === 'genesis';
+// "Source private" is plain text, not a link, so it stays under the stretched title link.
 ---
 
 <!--
@@ -29,16 +30,15 @@ const isGenesis = project.id === 'genesis';
       {tech.map((t) => <li>{t}</li>)}
     </ul>
     <div class="card-links">
-      <a href={detailUrl}>View</a>
       {status === 'public' && repo && (
         <a href={repo} target="_blank" rel="noopener">Source</a>
       )}
       {isGenesis ? (
-        <a href="/genesis/">Open the valley</a>
+        <a href="/genesis/">Live demo</a>
       ) : (
         demo && <a href={demo} target="_blank" rel="noopener">Live demo</a>
       )}
-      {status === 'private' && <span class="badge">Private</span>}
+      {status === 'private' && <span class="private">Source private</span>}
       {status === 'soon' && <span class="badge">Coming soon</span>}
     </div>
   </div>
@@ -146,6 +146,11 @@ const isGenesis = project.id === 'genesis';
     font-weight: 500;
     font-size: 0.9rem;
     margin-top: 0.2rem;
+  }
+
+  .private {
+    color: var(--ink-soft);
+    font-weight: 400;
   }
 
   .badge {

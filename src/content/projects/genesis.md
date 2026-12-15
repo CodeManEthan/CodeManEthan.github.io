@@ -1,12 +1,17 @@
 ---
 title: Genesis
 summary: "A pixel-art world that rebuilds itself from scratch every day: seeded terrain and rivers, A*-routed roads, a self-pacing 24-hour construction timeline, and a hand-rolled canvas renderer holding a 4 ms frame budget."
-tech: [TypeScript, React, Astro, Canvas 2D, Procedural generation]
+tech: [TypeScript, React, Astro, Canvas 2D]
 status: public
 repo: https://github.com/CodeManEthan/genesis
 screenshot: /screenshots/genesis.png
+alt: "One day's valley in the afternoon: a river through the forest, two villages with smoke rising from their chimneys, a pond, and the log of the day's events in the corner."
+try:
+  - "Open the valley. It shows the world as far as your own clock has got through today."
+  - "Drag the time slider to watch the whole day build in a few seconds, from one house at midnight to towns by evening."
+  - "Press pace to see how much more the same day could have held."
 featured: true
-order: 8
+order: 6
 ---
 
 ## Overview
@@ -17,18 +22,9 @@ terrain, the river and lakes, the forests, the roads, and every building the
 day will contain; and a deterministic timeline paces that construction across
 twenty-four hours of the visitor's own clock. One house at midnight, towns and
 a highway by evening, dark again at midnight so the next date's valley can
-rise. Nothing is stored and nothing is downloaded — give the same date to any
+rise. Nothing is stored and nothing is downloaded: give the same date to any
 browser on earth and you get the same valley at the same hour, down to the
 cart on the bridge.
-
-## How it works
-
-The valley is not stored anywhere. Today's date is hashed into a seed, the seed
-generates the terrain, the river, the roads and every building the day will
-contain, and a timeline paces that build across twenty-four hours. Nothing is
-downloaded and nothing is remembered: give the same date to any browser on
-earth and you get the same valley, at the same hour, down to the cart on the
-bridge.
 
 Because the clock is your clock, the world you land on is the world your day
 has got to. Scrub it to watch the whole day in a few seconds, raise the `pace`
@@ -37,8 +33,7 @@ midnight: the light goes, and the next date's valley comes up in its place on
 one house.
 
 The towns are the world's own. Their names come out of the same seed as their
-streets, and they are deliberately *not* project markers. I would rather the
-front door be a place than a diagram. The projects have
+streets, and they are deliberately *not* project markers. The projects have
 [a list of their own](/#projects), where a link is a link.
 
 ## Highlights
@@ -49,7 +44,7 @@ front door be a place than a diagram. The projects have
   identical; paused renders are pixel-deterministic.
 - **Self-pacing timeline** — a bisection search tunes the day's tempo so the
   last roof lands in the final hours of the evening on any map size, from a
-  quarter-scale hamlet pair to sixteen towns.
+  pair of hamlets to a valley full of towns.
 - **Subset stability** — raising the world's pace generates the full large
   roster and trims it, so the same seed at a higher pace keeps identical
   terrain and founding towns and simply builds more.
@@ -57,8 +52,8 @@ front door be a place than a diagram. The projects have
   types (storms, eclipses, floods), wildlife, boats, prospectors and
   festivals, all inside a hard render budget of ~4 ms per frame, enforced by
   a performance harness.
-- **Harness-verified determinism** — invariant sweeps across hundreds of
-  seeds and a timeline suite of 60+ cases gate every change; paused-state
+- **Harness-verified determinism** — invariant sweeps across many
+  seeds and a timeline suite gate every change; paused-state
   screenshot diffing catches unintended pixel drift.
 
 ## Status

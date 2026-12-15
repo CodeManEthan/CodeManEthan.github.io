@@ -1,69 +1,100 @@
 # Portfolio
 
-Personal portfolio site — Astro with React islands, deployed to GitHub Pages on every push to `main`.
-
-**Live:** https://codemanethan.github.io
-
-The homepage is **Genesis**: a deterministic, seeded, Canvas-2D isometric pixel world that is born at midnight and dies at midnight. Each calendar day seeds a new valley — settlers arrive, roads route themselves, bridges get piled and decked, and the last roof lands around 21:00 local time no matter how big the world is. The world is weather, not a map of the work; the projects appear as a plain card grid below it.
+The source for https://codemanethan.github.io. It's a static Astro site, and GitHub Actions builds and deploys it to GitHub Pages on every push to `main`.
 
 ## Pages
 
-- `/` — Genesis world + project grid (`src/components/GenesisHome.astro`)
-- `/days` — archive of the last 14 valleys. Stores nothing: each card re-generates that day's world client-side and paints one deterministic frame at evening
-- `/projects/<slug>` — per-project detail page
-- `/catalog` — **dev-only** visual inventory of every sprite the simulation can draw. Emits zero paths in production builds; exists so art changes can be eyeballed in one place. Any feature that adds or changes art/sprites/roles/props/day-types must update the catalog in the same change
-- `src/pages/_designs/` — the Design Lab: 14 earlier homepage explorations (constellation, terminal, island, archipelago, vale, …). The underscore prefix removes them from routing entirely; they're kept as archive, not shipped
+- `/`: the hero (role line, résumé and email buttons, headshot), the project cards, About, and the contact links. The page has no client island; `npm run check` fails if one appears.
+- `/projects/<slug>/`: one page per project, built from its markdown file.
+- `/genesis/`: the full Genesis valley. `/genesis/days/` is its archive of recent valleys. The old `/days` URL redirects there.
+- `/notes/`: built with `noindex` and left out of the sitemap until the first note is published.
+- `/Ethan-Plunk-Resume.pdf`: the résumé, served from `public/`.
+- `/sitemap-index.xml` (from `@astrojs/sitemap`) and `/robots.txt` (in `public/`).
+- `/catalog/` and `/designs/...` render under `astro dev` only and emit nothing in a build. `src/pages/_designs/` isn't routed at all; it's an archive of earlier design trials.
 
 ## Adding a project
 
-1. Create `src/content/projects/<slug>.md`:
+Create `src/content/projects/<slug>.md`:
 
-   ```markdown
-   ---
-   title: My Project
-   summary: One-sentence description shown on the card.
-   tech: [Python, Flask]
-   status: public          # public | private | soon
-   repo: https://github.com/CodeManEthan/my-project   # only if status: public
-   demo: https://example.com                          # optional live demo link
-   screenshot: /screenshots/my-project.png            # optional
-   featured: false         # true adds a "Featured" badge to the card
-   order: 8                # lower numbers sort first
-   ---
+```markdown
+---
+title: My Project
+summary: One or two sentences for the card.
+tech: [Python, Flask]
+status: public          # public | private | soon
+repo: https://github.com/CodeManEthan/my-project   # shown when status is public
+demo: https://example.com                          # optional live demo link
+screenshot: /screenshots/my-project.png            # optional, 1600x900
+alt: "What the screenshot shows, in one sentence."
+try:                                               # optional, at most 3 steps
+  - Open the demo and sign in with the demo account.
+  - Open a report and click a row to see its transactions.
+order: 8                # lower numbers come first in the grid
+---
 
-   ## Overview
+## Overview
 
-   The markdown body becomes the project's detail page.
-   ```
+The markdown body becomes the project page.
+```
 
-2. (Optional) Drop a 16:9 screenshot at `public/screenshots/<slug>.png`. Cards without one get a styled placeholder.
+The fields, in the order the schema in `src/content.config.ts` has them:
 
-3. (Optional) Add a line count to `LOC` in `src/data/islands.ts` — these are hand-maintained and shown on cards and detail pages.
+- `status`: `public` shows a Source link to `repo`, `private` shows "Source private" as plain text, and `soon` shows a "Coming soon" badge.
+- `image`: a made graphic, such as a diagram, under `public/images/`. The card and the page use it before `screenshot`.
+- `screenshot`: a 16:9 screenshot under `public/screenshots/`. A card with neither `image` nor `screenshot` gets a text tile.
+- `alt`: one sentence on what the picture shows, used as the alt text on the card and the page. Set it whenever `image` or `screenshot` is set. `npm run check` fails without it, and also fails if an alt on the built pages is only the project's title or "<title> screenshot".
+- `try`: up to three short steps for a first visit to the demo, in plain text (no markdown). The project page shows them as a numbered "Try this" box under the links; cards don't show it. More than three fails the build.
+- `featured` is still in the schema, but nothing reads it: every card is the same size.
 
-Push to `main` and GitHub Actions rebuilds and deploys the site.
+Write the body sections in this order, using the ones the project needs: Overview, Highlights, How it works, Status.
 
-### Status values
-
-- `public` — card links to the GitHub repo (`repo` field required)
-- `private` — card shows "Source private · demo on request"
-- `soon` — card shows "Repo coming soon" (for projects being cleaned up for release)
+Entries that aren't ready to publish live in `drafts/`, which is not built.
 
 ## Development
 
 ```sh
-npm install
+npm ci
 npm run dev        # localhost:4321
 npm run build      # production build to ./dist/
-npm run preview    # preview the production build
+npm run check      # the build checks, run after a build
+npm run preview    # serve ./dist/
 ```
 
-There is no test runner in this repo. The world on the homepage comes from a package, and its harnesses live with it (see Genesis below).
+There is no test runner. The gate is `npm run build` followed by `npm run check` (`scripts/check.mjs`). It checks that:
 
-What is left in `scripts/`: `screenshot.mjs` / `screenshot-zoom.mjs` (puppeteer screenshots) and `build-world.mjs` / `tick-world.mjs` (the Vale's world builder and daily heartbeat, described under Structure). Both browser-driving scripts expect Chrome at `/usr/bin/google-chrome` and a dev server on `localhost:4321`.
+- the first page has no client island;
+- the copy sweep (`scripts/check-copy.mjs`) finds none of its banned phrases in `src/content` and `src/pages`;
+- the palette in `Base.astro` equals `scripts/brand.py` and meets the contrast floors (`scripts/contrast.py`);
+- every page has its preview tags, and their images are in `dist/`;
+- `robots.txt` and the sitemap exist, and no page in the sitemap carries `noindex`;
+- every project with a picture has `alt`, every image the cards and project pages use is in `dist/`, the résumé PDF is there, and the headshots stay under 100 KB (`headshot.webp`) and 30 KB (`headshot-sm.webp`).
+
+### Before a push: the phone check
+
+The deploy workflow has no Chrome, so the phone check isn't in CI. Run it by hand before pushing, against a preview of the build:
+
+```sh
+npm run build
+npx astro preview --port 4395
+node scripts/phone-check.mjs http://localhost:4395
+```
+
+It loads `/` and every project page at 360, 390, 820 and 1440 wide, and fails on horizontal scroll, on a hidden Projects link in the header below 480 wide, or on a hero with no visible headshot. It needs Chrome at `/usr/bin/google-chrome`. Stop the preview afterwards.
+
+## Scripts
+
+- `check.mjs`, `check-copy.mjs`, `contrast.py`, `brand.py`: the build checks above. `brand.py` holds the palette and faces once.
+- `phone-check.mjs`: the phone check above.
+- `make_og.py`: the default preview image (`public/og/default.png`) and the draft entries' card images.
+- `make_contours.mjs`: the contour background trial's `public/bg/contour.svg`.
+- `screenshot.mjs`, `screenshot-zoom.mjs`: puppeteer screenshots of a dev server on `localhost:4321`.
+- `build-world.mjs`, `tick-world.mjs`: build and advance the Vale's world in `src/data/world.json`. The Vale isn't routed any more, so these only matter if it comes back.
+
+The browser scripts use puppeteer-core with Chrome at `/usr/bin/google-chrome`.
 
 ## Genesis
 
-The valley on the homepage, the `/days` archive, and the sprite catalog all come from https://github.com/CodeManEthan/genesis. That repo holds the generator, the timeline, the renderer, the sprite art, and the check, sweep, perf, and A/B harnesses that gate changes to them. The determinism contract, the append-only history rule, and the `?seed=` / `?day=` / `?t=` / `?pace=` / `?perf=` URL params are documented in its README.
+The valley at `/genesis/`, its `/genesis/days/` archive, and the sprite catalog all come from https://github.com/CodeManEthan/genesis. That repo holds the generator, the timeline, the renderer, the sprite art, and the harnesses that gate changes to them. Its README documents the determinism contract and the `?seed=` / `?day=` / `?t=` / `?pace=` / `?perf=` URL params.
 
 This site installs it as a git dependency, so the lockfile pins one commit of it. To pick up new genesis work:
 
@@ -75,17 +106,17 @@ Then commit the lockfile change. That is what moves the deployed site.
 
 ## Structure
 
-- `src/content/projects/` — one markdown file per project (the only thing you touch to add one)
-- `src/content.config.ts` — the project frontmatter schema
-- `src/pages/index.astro` — homepage (renders `GenesisHome.astro`)
-- `src/pages/days.astro` — the archive, rendering `PastDays` from the genesis package
-- `src/pages/projects/[slug].astro` — detail page template, generated per project
-- `src/pages/catalog/[...slug].astro` — dev-only sprite catalog, rendering `Catalog` from the genesis package
-- `src/components/designs/` — the Design Lab worlds (vale, longroad, roaddown, charters, flux, orbital). The pixel ones draw with sprites from `@codemanethan/genesis/art`
-- `src/data/islands.ts` — hand-maintained `LOC` counts and per-project accent colors
-- `src/data/world.json` — the **Vale's** committed world state, advanced by `tick-world.mjs` (`Vale day NNN: …` commits). The Vale is no longer routed, so this is frozen history unless it's revived
-- `.github/workflows/deploy.yml` — build + deploy to GitHub Pages
+- `src/content/projects/`: one markdown file per project.
+- `src/content.config.ts`: the frontmatter schema for projects and notes.
+- `src/layouts/Base.astro`: the header, footer, palette tokens and page metadata.
+- `src/pages/index.astro`: the first page (hero, cards, About).
+- `src/pages/projects/[slug].astro`: the project page template.
+- `src/pages/genesis/`: the valley and its archive, rendered from the genesis package.
+- `src/components/ProjectCard.astro`: the card.
+- `src/components/Background.astro`: the page background, wandering dots that fade in and out. From 1120px wide they're faded out behind the main column and stay in the margins; narrower, the whole layer is dimmer. They hold still when the system asks for reduced motion. The Genesis pages have no background layer.
+- `astro.config.mjs`: the site URL, the sitemap, and the `/days` redirect.
+- `public/`: the résumé, headshots, screenshots, images, fonts and `robots.txt`.
+- `drafts/`: unpublished project entries.
+- `.github/workflows/deploy.yml`: build and deploy to GitHub Pages.
 
-## Retired but kept
-
-`Hero3D.tsx` (the old Three.js hero), `ValeHome.astro`, and `ArchipelagoHome.astro` are previous homepages, now unreferenced or reachable only from the unrouted Design Lab.
+`Hero3D.tsx`, `ValeHome.astro`, `ArchipelagoHome.astro` and `src/components/designs/` are earlier front-page designs, kept but not used by any page a build emits.

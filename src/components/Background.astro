@@ -190,6 +190,29 @@ const options = [
     animation: bg-fade 24s ease-in-out -12s infinite;
   }
 
+  /* Keep the dots off the text. From 1120px main leaves real margins, so a band the
+     width of main's content box (1080px less two 1.25rem gutters) fades the dots to
+     near zero and the margins keep them. Narrower, the band would cover everything,
+     so the whole background drops to a lower base opacity. The fades run either way. */
+  @media (min-width: 1120px) {
+    body[data-bg='dots-wander'] .bg {
+      --band: linear-gradient(
+        to right,
+        #000 calc(50% - 560px),
+        rgba(0, 0, 0, 0.06) calc(50% - 520px),
+        rgba(0, 0, 0, 0.06) calc(50% + 520px),
+        #000 calc(50% + 560px)
+      );
+      -webkit-mask-image: var(--band);
+      mask-image: var(--band);
+    }
+  }
+  @media (max-width: 1119.98px) {
+    body[data-bg='dots-wander'] .bg {
+      opacity: 0.5;
+    }
+  }
+
   /* Stars: a few faint points that come and go on staggered cycles. */
   body[data-bg='stars'] .bg .stars {
     opacity: 1;
