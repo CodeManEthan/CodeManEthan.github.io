@@ -113,7 +113,7 @@ console.log(`   ${urls} URL(s) checked`);
 console.log('6. images: alt text, files present, portrait sizes');
 const PROJECTS = join(ROOT, 'src', 'content', 'projects');
 const titles = new Set();
-const referenced = new Set(['/Ethan-Plunk-Resume.pdf']);
+const referenced = new Set(existsSync(join(ROOT, 'public', 'Ethan-Plunk-Resume.pdf')) ? ['/Ethan-Plunk-Resume.pdf'] : []);
 for (const name of readdirSync(PROJECTS).filter((n) => n.endsWith('.md'))) {
   const fm = readFileSync(join(PROJECTS, name), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
   const field = (k) => {

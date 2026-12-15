@@ -9,7 +9,7 @@ The source for https://codemanethan.github.io. It's a static Astro site, and Git
 - `/projects/<slug>/`: one page per project, built from its markdown file: the running head, title, role, links, the framed picture, the Try this box and the body.
 - `/genesis/`: the full Genesis valley. `/genesis/days/` is its archive of recent valleys. The old `/days` URL redirects there.
 - `/notes/`: built with `noindex` and left out of the sitemap until the first note is published.
-- `/Ethan-Plunk-Resume.pdf`: the résumé, served from `public/`.
+- `/Ethan-Plunk-Resume.pdf`: the résumé, served from `public/` when the file is there. The Résumé links in the header and hero render only while it exists.
 - `/sitemap-index.xml` (from `@astrojs/sitemap`) and `/robots.txt` (in `public/`).
 - `/catalog/` and `/designs/...` render under `astro dev` only and emit nothing in a build. `src/pages/_designs/` isn't routed at all; it's an archive of earlier design trials.
 

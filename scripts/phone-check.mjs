@@ -4,7 +4,8 @@
 //
 // Loads /, /projects/ and every /projects/<slug>/ at 360, 390, 820 and 1440 wide and fails on:
 //   - horizontal scroll (the page is wider than the viewport),
-//   - a header link (Work, More projects, About, Résumé) hidden or off-screen at any width,
+//   - a header link (Work, More projects, About, and Résumé while the PDF is in public/) hidden or
+//     off-screen at any width,
 //   - a hero with no visible portrait, at any width (the / page only).
 // Slugs come from src/content/projects/. Needs Chrome at /usr/bin/google-chrome, so it
 // isn't part of CI; run it against `astro preview` before a push.
@@ -25,7 +26,7 @@ const slugs = fs
   .map((f) => path.basename(f, '.md'))
   .sort();
 const paths = ['/', '/projects/', ...slugs.map((s) => `/projects/${s}/`)];
-const NAV = ['Work', 'More projects', 'About', 'Résumé'];
+const NAV = ['Work', 'More projects', 'About', ...(fs.existsSync('public/Ethan-Plunk-Resume.pdf') ? ['Résumé'] : [])];
 
 const browser = await puppeteer.launch({
   executablePath: '/usr/bin/google-chrome',

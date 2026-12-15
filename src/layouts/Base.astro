@@ -4,6 +4,7 @@
  * scripts/brand.py; scripts/contrast.py asserts it), the self-hosted faces and
  * the page metadata.
  */
+import fs from 'node:fs';
 import { getCollection } from 'astro:content';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
@@ -38,6 +39,8 @@ const imageUrl = new URL(image, site).href;
 const path = Astro.url.pathname;
 
 // The Notes link renders only when a non-draft post exists.
+// The Résumé link renders only while the PDF is in public/.
+const hasResume = fs.existsSync('public/Ethan-Plunk-Resume.pdf');
 const hasNotes = (await getCollection('notes', ({ data }) => !data.draft)).length > 0;
 
 const current = (match: boolean) => (match ? 'page' : undefined);
@@ -76,7 +79,7 @@ const year = new Date().getFullYear();
           <a href="/projects/" aria-current={current(path === '/projects/')}>More projects</a>
           <a href="/#about">About</a>
           {hasNotes && <a href="/notes/" aria-current={current(path.startsWith('/notes/'))}>Notes</a>}
-          <a href="/Ethan-Plunk-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+          {hasResume && <a href="/Ethan-Plunk-Resume.pdf" target="_blank" rel="noopener">Résumé</a>}
         </nav>
       </div>
     </header>
