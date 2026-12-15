@@ -2,9 +2,9 @@
 /**
  * A screenshot in the shared window frame: a surface mat, a 1px rule border, a
  * 12px radius, a bar with three dots and a soft shadow. The picture sits inset in
- * the mat with its own hairline, so a screenshot with a white page still shows
- * its edge against the site's white. Every picture shows at 16:9, cropped from
- * the top if the file is taller.
+ * the mat with a thin mid-grey line and a soft shadow of its own, so a screenshot
+ * with a white page keeps its edges, the top one included, against the site's
+ * white. Every picture shows at 16:9, cropped from the top if the file is taller.
  */
 interface Props {
   src: string;
@@ -63,7 +63,8 @@ const Tag = href ? 'a' : 'div';
 
   .pic {
     display: block;
-    padding: 0 8px 8px;
+    /* 22px at full width, less on the 300px pictures of /projects/ and on phones. */
+    padding: 4px clamp(10px, 3.8%, 22px) clamp(10px, 3.8%, 22px);
   }
 
   img {
@@ -75,6 +76,7 @@ const Tag = href ? 'a' : 'div';
     object-position: top;
     background: var(--page);
     border: 1px solid var(--shot-edge);
-    border-radius: 4px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 16px 36px -12px rgba(0, 0, 0, 0.38);
   }
 </style>
