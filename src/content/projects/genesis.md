@@ -1,6 +1,6 @@
 ---
 title: Genesis
-summary: "A pixel-art world that rebuilds itself from scratch every day: seeded terrain and rivers, A*-routed roads, a self-pacing 24-hour construction timeline, and a hand-rolled canvas renderer holding a 4 ms frame budget."
+summary: "A pixel-art world that rebuilds itself from scratch every day: seeded terrain and rivers, A*-routed roads, a construction timeline that paces itself over the day, and a hand-rolled canvas renderer."
 tech: [TypeScript, React, Astro, Canvas 2D]
 status: public
 repo: https://github.com/CodeManEthan/genesis
@@ -10,8 +10,10 @@ try:
   - "Open the valley. It shows the world as far as your own clock has got through today."
   - "Drag the time slider to watch the whole day build in a few seconds, from one house at midnight to towns by evening."
   - "Press pace to see how much more the same day could have held."
-featured: true
-order: 6
+group: more
+order: 7
+kind: Open source
+year: "2026"
 ---
 
 ## Overview
@@ -34,7 +36,7 @@ one house.
 
 The towns are the world's own. Their names come out of the same seed as their
 streets, and they are deliberately *not* project markers. The projects have
-[a list of their own](/#projects), where a link is a link.
+[a list of their own](/#work), where a link is a link.
 
 ## Highlights
 

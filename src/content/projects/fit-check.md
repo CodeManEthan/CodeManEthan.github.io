@@ -1,7 +1,7 @@
 ---
 title: Fit-Check
-summary: "Tells a donor whether surplus medical equipment will work at a specific clinic: a model reads the device, and checks written in code judge it against the clinic's power, climate, supplies and import rules. Built at HackTN 2026, where it placed 6th of 37."
-tech: [Python, FastAPI, SQLAlchemy, MySQL, OCI Generative AI]
+summary: "Tells a donor whether surplus medical equipment will work at a specific clinic. A model reads the device, and checks written in code judge it against the clinic's power, climate, supplies and import rules."
+tech: [Python, FastAPI, OCI Generative AI, MySQL]
 status: public
 repo: https://github.com/CodeManEthan/hacktn-fit-check
 demo: https://fitcheck.care
@@ -11,8 +11,12 @@ try:
   - "Open the live demo and press See a worked example. A district hospital in Uganda needs an oxygen concentrator, and the page screens every donated one against its power, climate and supplies."
   - "Compare the verdicts: one can ship if a voltage stabilizer goes with it, one is built for the wrong grid frequency, and one needs answers first. Open the DeVilbiss 525KS to see each check's finding, the fix and where the fact came from."
   - "On that page, press Generate handover packet. The packet has a quick start and care schedule from the maker's manual, each line citing its page, and the paperwork Uganda asks for."
-featured: true
-order: 1
+group: selected
+order: 3
+kind: Hackathon
+year: "2026"
+role: "My idea · built the final version"
+note: "Placed 6th of 37 at HackTN 2026"
 ---
 
 ## Overview

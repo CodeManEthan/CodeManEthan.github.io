@@ -1,7 +1,7 @@
 ---
 title: Ludicrous
-summary: "Card games at absurd scale: War and Blackjack with up to 1,000 players and 1,000 decks, simulated in seconds and played back in the browser with a scrubber, live table and charts. Python engine with a Rust and WebAssembly core."
-tech: [Python, Rust, WebAssembly, JavaScript, Canvas]
+summary: "Card games at absurd scale: War and Blackjack with up to 1,000 players and 1,000 decks, simulated in seconds and played back in the browser with a scrubber, live table and charts."
+tech: [Python, Rust, WebAssembly, Canvas]
 status: public
 repo: https://github.com/CodeManEthan/ludicrous
 demo: https://ludicrous-production-6bdb.up.railway.app
@@ -10,7 +10,10 @@ alt: "A 1,000-player War game playing back: a chart of the current leaders' card
 try:
   - "The demo opens on Ludicrous War, 1,000 players simulated in your browser, and starts playing it back. Drag the scrubber or press Highlights, then press 1,000 × 1,000 to watch the engine work through the biggest War game the form allows."
   - "Press Blackjack strategy showdown. It runs every strategy in one batch and charts what each one wins or loses per hand. Basic strategy comes closest to break-even."
-order: 2
+group: selected
+order: 6
+kind: Open source
+year: "2025 to 2026"
 ---
 
 ## Overview

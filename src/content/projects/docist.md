@@ -1,18 +1,22 @@
 ---
 title: Docist
-summary: "A self-hosted document toolkit: build one PDF packet from files of any kind, merge and convert documents and images, edit and split pages, OCR, watermarking and AES-256 password protection, in browser tools and a REST API."
+summary: "A self-hosted document toolkit: build one PDF packet from files of any kind, merge and convert documents and images, edit and split pages, OCR, watermarks and password protection, in browser tools and a REST API."
 tech: [Python, Flask, JavaScript, Tesseract OCR]
 status: public
 repo: https://github.com/CodeManEthan/docist
 demo: https://docist-production.up.railway.app
 screenshot: /screenshots/docist.png
-alt: "The Packet Builder with a cover page and three sample files: a Markdown note's page sits between a PDF report's two pages, and the outline beside them lists the packet in that order."
+alt: "The Packet Builder with a generated contents page and four sample files in order (a Word agenda, a spreadsheet, a PDF sign-in sheet and a scanned flyer), and the outline and page-numbering options beside them."
+headerImage: "/images/docist-hero.webp"
+headerAlt: "The Packet Builder in a browser window beside the packet it builds: a contents page, a spring fair flyer and a community club's meeting agenda, fanned out over a packet.pdf card that reads 6 pages, numbered, bookmarked."
 try:
   - "Open the live demo; no account needed. On Packet Builder, add a few files of any kind, press All pages, drag a page from one file into another, and build one PDF."
   - "On Merge, add a mix of PDFs, Word or Markdown files and images, then press Merge Files to get one PDF with page numbers."
   - "Open Page Tools, add a PDF, and click pages in its thumbnail grid to fill the page ranges box, then extract, rotate or split them."
-featured: true
-order: 4
+group: selected
+order: 5
+kind: Open source
+year: "2026"
 ---
 
 ## Overview

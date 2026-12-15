@@ -6,8 +6,10 @@ status: public
 repo: https://github.com/CodeManEthan/kdoitall
 screenshot: /screenshots/kdoitall.png
 alt: "The end of a kdoitall workspace open demo run: a calculator, a terminal showing the command, and a character map, each tiled into its place on the screen."
-featured: true
-order: 5
+group: more
+order: 8
+kind: Open source
+year: "2025 to 2026"
 ---
 
 ## Overview

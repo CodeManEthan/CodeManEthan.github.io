@@ -1,7 +1,7 @@
 ---
 title: Finance Tracker
-summary: "A personal finance app: budgets with keyword auto-categorization, a scheduler for recurring transactions, analysis charts that drill down to the transactions behind them, and PDF and Excel reports. Flask API, React and TypeScript, PostgreSQL."
-tech: [Python, Flask, SQLAlchemy, React, TypeScript, PostgreSQL, Docker]
+summary: "A personal finance app: budgets with keyword auto-categorization, a scheduler for recurring transactions, charts that drill down to the transactions behind them, and PDF and Excel reports."
+tech: [Flask, React, TypeScript, PostgreSQL, Docker]
 status: private
 demo: https://finance-tracker-production-a51c.up.railway.app
 screenshot: /screenshots/finance-tracker.png
@@ -10,8 +10,10 @@ try:
   - "Open the live demo. The login page shows the shared demo credentials (username demo): press Fill demo credentials, then sign in. The demo data resets nightly, so change anything you like."
   - "Open Analysis, go to the Where It Goes tab, and click a slice of the pie or a row of the table to see the transactions behind it."
   - "In Settings, open the Reports tab and download a month's summary as a PDF, or its transactions as an Excel file."
-featured: true
-order: 3
+group: selected
+order: 4
+kind: Source private
+year: "2025 to 2026"
 ---
 
 ## Overview

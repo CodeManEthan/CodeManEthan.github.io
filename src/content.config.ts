@@ -21,9 +21,23 @@ const projects = defineCollection({
     // Up to three short steps for a first visit to the demo. The project page shows them
     // as a numbered "Try this" box under the links.
     try: z.array(z.string()).max(3).optional(),
-    // Kept in the schema; the grid ignores it and every card is the same size.
+    // Kept in the schema; nothing reads it.
     featured: z.boolean().default(false),
+    // The list position and the number in the running head (01, 02, ...), across both groups.
     order: z.number().default(99),
+    // 'selected' rows go on the first page, 'more' rows on /projects/.
+    group: z.enum(['selected', 'more']).default('more'),
+    // The running head's right side: what kind of project, then the year or years.
+    kind: z.string(),
+    year: z.string(),
+    // A muted line under the title, e.g. "Team lead · maintainer". Leave it out when unsourced.
+    role: z.string().optional(),
+    // An optional bold line under the role, e.g. a placing.
+    note: z.string().optional(),
+    // A wide image for the top of the project page only, shown without the window frame.
+    headerImage: z.string().optional(),
+    // Alt text for headerImage.
+    headerAlt: z.string().optional(),
   }),
 });
 
