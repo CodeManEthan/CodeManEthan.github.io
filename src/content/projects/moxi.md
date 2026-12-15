@@ -5,7 +5,7 @@ tech: [Python, Linux, SQLite, MCP]
 status: public
 repo: https://github.com/CodeManEthan/moxi
 screenshot: /screenshots/moxi.png
-alt: "Moxi's card: the wordmark and its one-line description, the two commands that clone and set it up, and a grid of modules (comms, memory, launcher, fleet, rounds, connector, cache, usage, remote), each with a line on what it does."
+alt: "Moxi's card: the wordmark and its one-line description, the two commands that clone and set it up, and a grid of modules (comms, memory, launcher, sessions, turns, rounds, connector, cache, usage), each with a line on what it does."
 group: selected
 order: 1
 kind: Open source · in development
