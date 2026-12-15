@@ -16,6 +16,8 @@ interface Props {
   sizes?: string;
 }
 
+import { versioned } from '../lib/versioned';
+
 const { src, alt, href, eager = false, sizes } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
@@ -24,7 +26,7 @@ const Tag = href ? 'a' : 'div';
   <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
   <Tag class="pic" {...(href ? { href, tabindex: -1 } : {})}>
     <img
-      src={src}
+      src={versioned(src)}
       alt={alt}
       width="1600"
       height="900"

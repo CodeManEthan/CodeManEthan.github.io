@@ -5,6 +5,7 @@ import Arrow from '../../components/Arrow.astro';
 import Frame from '../../components/Frame.astro';
 import RunningHead from '../../components/RunningHead.astro';
 import { art, artAlt, detailUrl, number, projectLinks, projects, type Project } from '../../lib/projects';
+import { versioned } from '../../lib/versioned';
 
 export async function getStaticPaths() {
   const all = await projects();
@@ -51,7 +52,7 @@ const next = siblings[(siblings.findIndex((p) => p.id === project.id) + 1) % sib
 
     <div class="picture">
       {headerImage ? (
-        <img class="header-image" src={headerImage} alt={headerAlt ?? artAlt(project)} width="1600" height="900" fetchpriority="high" />
+        <img class="header-image" src={versioned(headerImage)} alt={headerAlt ?? artAlt(project)} width="1600" height="900" fetchpriority="high" />
       ) : (
         pic && <Frame src={pic} alt={artAlt(project)} eager sizes="(max-width: 1184px) 100vw, 1120px" />
       )}
