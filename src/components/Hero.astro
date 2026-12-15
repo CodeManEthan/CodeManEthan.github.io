@@ -2,7 +2,7 @@
 /**
  * The top of the first page, in three versions behind one prop:
  *   a  byline: a small round portrait beside the name, the statement as the headline
- *   b  portrait card: the name as the headline, the studio portrait framed beside it
+ *   b  portrait card: the name as the headline, a hairline, then the captioned studio portrait
  *   c  split: text on the left, a black-and-white portrait running to the window's edge
  */
 import Arrow from './Arrow.astro';
@@ -13,7 +13,7 @@ interface Props {
 
 const { variant = 'b' } = Astro.props;
 
-const STATEMENT = 'I build full-stack apps, Linux tooling, and Moxi, the harness I use to direct AI coding agents.';
+const STATEMENT = 'I build software with AI coding agents, and the tools that keep them on track.';
 const OPEN = 'Open to software developer and AI agent engineering roles in Nashville or remote.';
 const EMAIL = 'j.ethan.plunk@gmail.com';
 const links = [
@@ -50,18 +50,29 @@ const ALT = 'Portrait of Ethan Plunk';
   <section class="hero hero-b" aria-label="Introduction">
     <div class="wrap b-inner">
       <div class="b-text">
-        <p class="kicker">Software developer · Nashville</p>
-        <h1 class="b-name">Ethan Plunk</h1>
+        <p class="b-eyebrow"><span class="b-square" aria-hidden="true"></span>Software developer · Nashville</p>
+        <h1 class="b-name">Ethan <em>Plunk</em></h1>
+        <span class="b-rule" aria-hidden="true"></span>
         <p class="b-statement">{STATEMENT}</p>
         <p class="open"><span class="dot" aria-hidden="true"></span>{OPEN}</p>
-        <div class="hlinks b-links">
-          <a class="btn" href={`mailto:${EMAIL}`}>Email me</a>
-          {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>)}
+        <div class="b-actions">
+          <a class="btn btn-primary" href={`mailto:${EMAIL}`}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            Email me
+          </a>
+          <a class="btn btn-secondary" href="/Ethan-Plunk-Resume.pdf" download="Ethan-Plunk-Resume.pdf">
+            Résumé
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="m6 11 6 6 6-6"></path><path d="M5 20h14"></path></svg>
+          </a>
+          {links.slice(1).map((l) => (
+            <a class="btn btn-secondary" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>
+          ))}
         </div>
       </div>
-      <div class="b-photo">
+      <figure class="b-photo">
         <img src="/hero-card.webp" alt={ALT} width="800" height="1000" fetchpriority="high" />
-      </div>
+        <figcaption class="b-cap"><span>Ethan Plunk</span><span class="b-cap-place">Nashville, Tennessee</span></figcaption>
+      </figure>
     </div>
   </section>
 )}
@@ -88,6 +99,7 @@ const ALT = 'Portrait of Ethan Plunk';
     display: flex;
     align-items: baseline;
     gap: 10px;
+    text-wrap: balance;
     font-size: 15px;
     line-height: 1.5;
     color: var(--muted);
@@ -159,12 +171,12 @@ const ALT = 'Portrait of Ethan Plunk';
     gap: 20px;
   }
 
-  /* b: portrait card */
+  /* b: portrait card, with a hairline between the text and the captioned portrait */
   .b-inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 48px 80px;
+    align-items: stretch;
+    gap: 48px 0;
     padding-block: 72px 88px;
   }
 
@@ -173,35 +185,74 @@ const ALT = 'Portrait of Ethan Plunk';
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    justify-content: center;
+    gap: 26px;
+    padding-right: 64px;
+    margin-right: 64px;
+    border-right: 1px solid #D4D4CE;
   }
 
-  .b-text .kicker {
-    font-size: 14px;
+  .b-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .b-square {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
   }
 
   .b-name {
-    font-size: clamp(56px, 32px + 6vw, 76px);
-    line-height: 1;
+    font-size: clamp(56px, 30px + 6.6vw, 84px);
+    line-height: 0.98;
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+  }
+
+  .b-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .b-rule {
+    display: block;
+    width: 56px;
+    height: 3px;
+    background: var(--ink);
   }
 
   .b-statement {
     max-width: 30ch;
+    text-wrap: balance;
     font-family: var(--font-display);
     font-size: clamp(23px, 18px + 1.2vw, 28px);
     line-height: 1.35;
   }
 
-  .b-links {
-    gap: 4px 24px;
+  .b-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
     padding-top: 4px;
   }
 
   .b-photo {
     flex: 1 1 300px;
     max-width: 380px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
   }
 
   .b-photo img {
@@ -211,6 +262,24 @@ const ALT = 'Portrait of Ethan Plunk';
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: 6px;
+  }
+
+  .b-cap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    border-top: 2px solid var(--ink);
+    padding-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .b-cap-place {
+    color: var(--muted);
   }
 
   /* c: split */
@@ -270,18 +339,50 @@ const ALT = 'Portrait of Ethan Plunk';
     filter: grayscale(1) contrast(1.05);
   }
 
-  /* Tablet: keep the portrait beside the text, a little smaller, instead of under it. */
-  @media (min-width: 640px) and (max-width: 1000px) {
-    .b-inner {
-      gap: 48px 40px;
-    }
-
+  /* Tablet: keep the portrait beside the text, smaller, with a narrower gutter at the rule. */
+  @media (min-width: 861px) and (max-width: 1100px) {
     .b-text {
       flex-basis: 400px;
+      padding-right: 48px;
+      margin-right: 48px;
     }
 
     .b-photo {
-      flex: 0 1 280px;
+      flex: 0 1 300px;
+    }
+  }
+
+  /* Under 860px the rule goes; between 640 and 860 the portrait still sits beside the text. */
+  @media (max-width: 860px) {
+    .b-text {
+      border-right: 0;
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    .b-photo {
+      max-width: 300px;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 860px) {
+    .b-inner {
+      gap: 48px 40px;
+      flex-wrap: nowrap;
+    }
+
+    .b-text {
+      flex: 1 1 auto;
+    }
+
+    .b-photo {
+      flex: 0 0 240px;
+    }
+
+    /* Two by two, so the fourth button never sits alone on a row. */
+    .b-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 148px);
     }
   }
 
@@ -298,10 +399,6 @@ const ALT = 'Portrait of Ethan Plunk';
 
     .b-text {
       gap: 22px;
-    }
-
-    .b-photo {
-      max-width: 340px;
     }
 
     .c-text {

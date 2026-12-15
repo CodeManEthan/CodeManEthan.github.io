@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "drafts" / "projects"
 
 NAME = "Ethan Plunk"
-SUBLINE = ("Software developer in Nashville. I build full-stack apps, Linux tooling, "
-           "and Moxi, the harness I use to direct AI coding agents.")
+SUBLINE = ("Software developer in Nashville. I build software with AI coding agents, "
+           "and the tools that keep them on track.")
 CARDS = ["agent-harness", "voice-interface"]
 
 
