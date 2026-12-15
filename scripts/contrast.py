@@ -18,7 +18,13 @@ PAIRS = [
     ("--ink", "--surface", 4.5),
     ("--muted", "--surface", 4.5),
     ("--accent", "--surface", 4.5),
-    ("--page", "--ink", 4.5),      # white text on the filled button
+    ("--page", "--ink", 4.5),      # white on ink (the skip link)
+    ("--page", "--accent", 4.5),   # white text on the primary button
+    ("--page", "--accent-hover", 4.5),  # ... and on its hover
+    ("--ink", "--press", 4.5),     # ink text on an outlined button's hover
+    ("--ink", "--page", 3.0),      # outlined button border and text-link underline
+    ("--accent", "--page", 3.0),   # primary button border, hover underline, focus ring
+    ("--accent", "--surface", 3.0),  # focus ring and hover underline in the About band
     ("--open", "--page", 3.0),     # the open-to-work dot, a non-text mark beside its own words
 ]
 
