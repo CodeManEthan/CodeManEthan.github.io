@@ -3,7 +3,7 @@
  * The top of the first page, in three versions behind one prop:
  *   a  byline: a small round portrait beside the name, the statement as the headline
  *   b  portrait card: the name as the headline, a hairline, then the captioned studio portrait
- *   c  split: text on the left, a black-and-white portrait running to the window's edge
+ *   c  split: the b text column on the left, a black-and-white portrait running to the window's edge (Ethan's pick)
  */
 import fs from 'node:fs';
 import Arrow from './Arrow.astro';
@@ -24,6 +24,8 @@ const links = [
   { label: 'GitHub', href: 'https://github.com/CodeManEthan' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/j-ethan-plunk' },
 ];
+// How many hero buttons show; phones lay them out by this count.
+const buttonCount = 3 + (hasResume ? 1 : 0);
 const ALT = 'Portrait of Ethan Plunk';
 ---
 
@@ -85,12 +87,25 @@ const ALT = 'Portrait of Ethan Plunk';
 {variant === 'c' && (
   <section class="hero hero-c" aria-label="Introduction">
     <div class="c-text">
-      <h1 class="c-name">Ethan<br />Plunk</h1>
-      <p class="c-statement">Software developer in Nashville. {STATEMENT}</p>
+      <p class="b-eyebrow"><span class="b-square" aria-hidden="true"></span>Software developer · Nashville</p>
+      <h1 class="b-name">Ethan <em>Plunk</em></h1>
+      <span class="b-rule" aria-hidden="true"></span>
+      <p class="b-statement">{STATEMENT}</p>
       <p class="open"><span class="dot" aria-hidden="true"></span>{OPEN}</p>
-      <div class="hlinks c-links">
-        <a class="tl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>)}
+      <div class={`b-actions n${buttonCount}`}>
+        <a class="btn btn-primary" href={`mailto:${EMAIL}`}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+          Email me
+        </a>
+        {hasResume && (
+          <a class="btn btn-secondary" href="/Ethan-Plunk-Resume.pdf" download="Ethan-Plunk-Resume.pdf">
+            Résumé
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="m6 11 6 6 6-6"></path><path d="M5 20h14"></path></svg>
+          </a>
+        )}
+        {links.filter((l) => l.label !== 'Résumé').map((l) => (
+          <a class="btn btn-secondary" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>
+        ))}
       </div>
     </div>
     <div class="c-photo">
@@ -291,45 +306,26 @@ const ALT = 'Portrait of Ethan Plunk';
   .hero-c {
     display: flex;
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--rule);
     margin-bottom: 48px;
   }
 
   .c-text {
     flex: 1 1 520px;
     min-width: 0;
-    padding: 96px 40px 88px max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+    padding: 88px 56px 80px max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 28px;
+    gap: 26px;
   }
 
-  .c-name {
-    font-size: clamp(60px, 34px + 6vw, 84px);
-    line-height: 0.98;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-  }
 
-  .c-statement {
-    max-width: 32ch;
-    font-size: clamp(18px, 15px + 0.8vw, 21px);
-    line-height: 1.5;
-  }
 
-  .c-links {
-    border-top: 1px solid var(--rule);
-    padding-top: 12px;
-  }
 
-  .c-links .tl {
-    font-size: 15px;
-  }
 
   .c-photo {
     flex: 1 1 420px;
-    min-height: 620px;
+    min-height: 640px;
     position: relative;
     background: #e9e9e6;
   }
@@ -385,7 +381,7 @@ const ALT = 'Portrait of Ethan Plunk';
     }
 
     /* Two by two, so the fourth button never sits alone on a row. */
-    .b-actions {
+    .hero-b .b-actions {
       display: grid;
       grid-template-columns: repeat(2, 148px);
     }
@@ -412,6 +408,21 @@ const ALT = 'Portrait of Ethan Plunk';
 
     .c-photo {
       min-height: 440px;
+    }
+
+    /* Phones: the buttons fill the column in two even columns. With three, Email me takes
+       the first row alone; with four, they sit two by two. */
+    .hero-c .b-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-c .b-actions.n3 .btn-primary {
+      grid-column: 1 / -1;
+    }
+
+    .hero-c .b-actions .btn {
+      justify-content: center;
     }
   }
 </style>
