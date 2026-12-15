@@ -53,7 +53,7 @@ const next = siblings[(siblings.findIndex((p) => p.id === project.id) + 1) % sib
       {headerImage ? (
         <img class="header-image" src={headerImage} alt={headerAlt ?? artAlt(project)} width="1600" height="900" fetchpriority="high" />
       ) : (
-        pic && <Frame src={pic} alt={artAlt(project)} eager sizes="(max-width: 1120px) 100vw, 1056px" />
+        pic && <Frame src={pic} alt={artAlt(project)} eager sizes="(max-width: 1184px) 100vw, 1120px" />
       )}
     </div>
 
@@ -250,12 +250,14 @@ const next = siblings[(siblings.findIndex((p) => p.id === project.id) + 1) % sib
   .prose :global(a) {
     color: var(--accent);
     text-decoration: underline;
+    text-decoration-color: currentColor;
     text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    text-underline-offset: 5px;
   }
 
   .prose :global(a:hover) {
     color: var(--ink);
+    text-decoration-thickness: 2px;
   }
 
   .next {

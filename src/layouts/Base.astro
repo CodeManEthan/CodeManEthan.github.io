@@ -108,10 +108,11 @@ const year = new Date().getFullYear();
     --rule: #E3E3DF;
     --accent: #1F3A8A;
     --open: #2F8F5B;
-    /* A softer rule for link underlines, between the hairline and the muted text. */
-    --underline: #C9C9C2;
+    --accent-hover: #172C6B;
+    --press: #F0F2F8;
     --radius: 12px;
-    --content: 1120px;
+    /* 1120px of content inside 32px gutters: the mockups were content-box, so this matches them. */
+    --content: 1184px;
     --gutter: clamp(20px, 5vw, 32px);
     --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
     --font-text: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -211,7 +212,7 @@ const year = new Date().getFullYear();
     flex: 1 0 auto;
   }
 
-  /* The content column: 1120px with the gutter inside it, as in the mockups. */
+  /* The content column: 1120px of content plus the gutters. */
   .wrap {
     width: 100%;
     max-width: var(--content);
@@ -219,7 +220,7 @@ const year = new Date().getFullYear();
     padding-inline: var(--gutter);
   }
 
-  /* A quiet text link: ink, a soft underline that darkens on hover. */
+  /* A text link: ink, underlined in its own colour; the underline thickens on hover. */
   .tl {
     display: inline-flex;
     align-items: center;
@@ -228,37 +229,79 @@ const year = new Date().getFullYear();
     color: var(--ink);
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: var(--underline);
+    text-decoration-color: currentColor;
     text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    text-underline-offset: 5px;
+    transition: color 0.15s ease;
   }
 
-  .tl:hover {
+  a.tl:hover {
     color: var(--accent);
     text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
   }
 
   .tl svg {
     flex: none;
   }
 
-  /* The one filled button (Email me), and the same shape for the Genesis pages' main action. */
+  /* Pill buttons. Primary: solid accent, white text. Secondary: white with an ink outline.
+     Written as a.btn... so no page's link rule can win over the colours. */
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
     min-height: 46px;
-    padding: 0 22px;
+    padding: 0 20px;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--page);
+    border: 1.5px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
     font-size: 15px;
     font-weight: 600;
-    transition: background-color 0.15s ease;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .btn:hover {
+  a.btn.btn-primary,
+  a.btn.btn-primary:visited {
+    border-color: var(--accent);
     background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  a.btn.btn-primary:hover,
+  a.btn.btn-primary:active {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+    color: #FFFFFF;
+  }
+
+  a.btn.btn-secondary,
+  a.btn.btn-secondary:visited {
+    border-color: var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  a.btn.btn-secondary:hover,
+  a.btn.btn-secondary:active {
+    border-color: var(--ink);
+    background: var(--press);
+    color: var(--ink);
+  }
+
+  .btn svg {
+    flex: none;
+  }
+
+  a.btn:focus-visible,
+  a.tl:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   .kicker {
