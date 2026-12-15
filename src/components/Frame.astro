@@ -1,0 +1,73 @@
+---
+/**
+ * A screenshot in the shared window frame: a surface mat, a 1px rule border, a
+ * 12px radius, a bar with three dots and a soft shadow. Every picture shows at
+ * 16:9, cropped from the top if the file is taller.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  /** Wraps the picture in a link (to the project page); kept out of the tab order. */
+  href?: string;
+  /** Load at once (the first picture on a page) instead of lazily. */
+  eager?: boolean;
+  sizes?: string;
+}
+
+const { src, alt, href, eager = false, sizes } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<figure class="shot">
+  <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <Tag class="pic" {...(href ? { href, tabindex: -1 } : {})}>
+    <img
+      src={src}
+      alt={alt}
+      width="1600"
+      height="900"
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  </Tag>
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+  }
+
+  .bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+
+  .pic {
+    display: block;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    background: var(--page);
+  }
+</style>

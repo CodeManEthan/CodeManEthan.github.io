@@ -1,0 +1,46 @@
+---
+/**
+ * The line each project opens with: a 2px ink rule across the full width, then
+ * "NN — TITLE" on the left and "KIND · YEAR" on the right, in small capitals.
+ */
+interface Props {
+  n: string;
+  title: string;
+  kind: string;
+  year: string;
+}
+const { n, title, kind, year } = Astro.props;
+// "Hack for the Community 2026 · 2026" says the year twice; a kind that names it stands alone.
+const right = kind.includes(year) ? kind : `${kind} · ${year}`;
+---
+
+<div class="rh">
+  <span class="rh-left"><span class="rh-n">{n}</span> — {title}</span>
+  <span class="rh-right">{right}</span>
+</div>
+
+<style>
+  .rh {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    border-top: 2px solid var(--ink);
+    padding-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .rh-n {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rh-right {
+    color: var(--muted);
+  }
+</style>

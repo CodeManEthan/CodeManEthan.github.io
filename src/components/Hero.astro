@@ -1,0 +1,315 @@
+---
+/**
+ * The top of the first page, in three versions behind one prop:
+ *   a  byline: a small round portrait beside the name, the statement as the headline
+ *   b  portrait card: the name as the headline, the studio portrait framed beside it
+ *   c  split: text on the left, a black-and-white portrait running to the window's edge
+ */
+import Arrow from './Arrow.astro';
+
+interface Props {
+  variant?: 'a' | 'b' | 'c';
+}
+
+const { variant = 'b' } = Astro.props;
+
+const STATEMENT = 'I build full-stack apps, Linux tooling, and Moxi, the harness I use to direct AI coding agents.';
+const OPEN = 'Open to software developer and AI agent engineering roles in Nashville or remote.';
+const EMAIL = 'j.ethan.plunk@gmail.com';
+const links = [
+  { label: 'Résumé', href: '/Ethan-Plunk-Resume.pdf' },
+  { label: 'GitHub', href: 'https://github.com/CodeManEthan' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/j-ethan-plunk' },
+];
+const ALT = 'Portrait of Ethan Plunk';
+---
+
+{variant === 'a' && (
+  <section class="hero hero-a" aria-label="Introduction">
+    <div class="wrap a-inner">
+      <div class="byline">
+        <img src="/hero-face.webp" alt={ALT} width="64" height="64" />
+        <div>
+          <p class="byline-name">Ethan Plunk</p>
+          <p class="byline-role">Software developer, Nashville TN</p>
+        </div>
+      </div>
+      <h1 class="a-statement">{STATEMENT}</h1>
+      <div class="a-foot">
+        <p class="open"><span class="dot" aria-hidden="true"></span>{OPEN}</p>
+        <div class="hlinks">
+          <a class="tl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{variant === 'b' && (
+  <section class="hero hero-b" aria-label="Introduction">
+    <div class="wrap b-inner">
+      <div class="b-text">
+        <p class="kicker">Software developer · Nashville</p>
+        <h1 class="b-name">Ethan Plunk</h1>
+        <p class="b-statement">{STATEMENT}</p>
+        <p class="open"><span class="dot" aria-hidden="true"></span>{OPEN}</p>
+        <div class="hlinks b-links">
+          <a class="btn" href={`mailto:${EMAIL}`}>Email me</a>
+          {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>)}
+        </div>
+      </div>
+      <div class="b-photo">
+        <img src="/hero-card.webp" alt={ALT} width="800" height="1000" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+)}
+
+{variant === 'c' && (
+  <section class="hero hero-c" aria-label="Introduction">
+    <div class="c-text">
+      <h1 class="c-name">Ethan<br />Plunk</h1>
+      <p class="c-statement">Software developer in Nashville. {STATEMENT}</p>
+      <p class="open"><span class="dot" aria-hidden="true"></span>{OPEN}</p>
+      <div class="hlinks c-links">
+        <a class="tl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        {links.map((l) => <a class="tl" href={l.href} target="_blank" rel="noopener">{l.label}<Arrow /></a>)}
+      </div>
+    </div>
+    <div class="c-photo">
+      <img src="/hero-split.webp" alt={ALT} width="1100" height="1119" fetchpriority="high" />
+    </div>
+  </section>
+)}
+
+<style>
+  .open {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--open);
+    transform: translateY(-1px);
+  }
+
+  .hlinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+  }
+
+  .hlinks .tl {
+    font-size: 16px;
+  }
+
+  /* a: byline */
+  .a-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-block: 96px 80px;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .byline img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .byline-name {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .byline-role {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .a-statement {
+    max-width: 21ch;
+    font-size: clamp(38px, 24px + 3.6vw, 60px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .a-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* b: portrait card */
+  .b-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 80px;
+    padding-block: 72px 88px;
+  }
+
+  .b-text {
+    flex: 1.35 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .b-text .kicker {
+    font-size: 14px;
+  }
+
+  .b-name {
+    font-size: clamp(56px, 32px + 6vw, 76px);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .b-statement {
+    max-width: 30ch;
+    font-family: var(--font-display);
+    font-size: clamp(23px, 18px + 1.2vw, 28px);
+    line-height: 1.35;
+  }
+
+  .b-links {
+    gap: 4px 24px;
+    padding-top: 4px;
+  }
+
+  .b-photo {
+    flex: 1 1 300px;
+    max-width: 380px;
+  }
+
+  .b-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* c: split */
+  .hero-c {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+
+  .c-text {
+    flex: 1 1 520px;
+    min-width: 0;
+    padding: 96px 40px 88px max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .c-name {
+    font-size: clamp(60px, 34px + 6vw, 84px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  .c-statement {
+    max-width: 32ch;
+    font-size: clamp(18px, 15px + 0.8vw, 21px);
+    line-height: 1.5;
+  }
+
+  .c-links {
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+
+  .c-links .tl {
+    font-size: 15px;
+  }
+
+  .c-photo {
+    flex: 1 1 420px;
+    min-height: 620px;
+    position: relative;
+    background: #e9e9e6;
+  }
+
+  .c-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  /* Tablet: keep the portrait beside the text, a little smaller, instead of under it. */
+  @media (min-width: 640px) and (max-width: 1000px) {
+    .b-inner {
+      gap: 48px 40px;
+    }
+
+    .b-text {
+      flex-basis: 400px;
+    }
+
+    .b-photo {
+      flex: 0 1 280px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .a-inner {
+      padding-block: 56px 56px;
+      gap: 28px;
+    }
+
+    .b-inner {
+      padding-block: 48px 64px;
+      gap: 40px;
+    }
+
+    .b-text {
+      gap: 22px;
+    }
+
+    .b-photo {
+      max-width: 340px;
+    }
+
+    .c-text {
+      padding: 56px var(--gutter) 48px;
+    }
+
+    .c-photo {
+      min-height: 440px;
+    }
+  }
+</style>

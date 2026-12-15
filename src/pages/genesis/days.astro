@@ -12,11 +12,11 @@ import Base from '../../layouts/Base.astro';
 ---
 
 <Base
-  plain
   title="The days before · Ethan Plunk"
   description="Two weeks of valleys, none of them saved. Every day on this site is generated from its own date, so an old day can be built again from nothing but the date it was: towns, founders, weather and all."
   image="/screenshots/genesis.png"
 >
+  <div class="wrap">
   <section class="intro">
     <nav class="local" aria-label="Genesis">
       <a href="/genesis/">The valley</a>
@@ -39,8 +39,8 @@ import Base from '../../layouts/Base.astro';
       thread there is.
     </p>
     <div class="intro-actions">
-      <a class="btn primary" href="/genesis/">The valley &rarr;</a>
-      <a class="btn" href="/projects/genesis/">How it works</a>
+      <a class="btn" href="/genesis/">The valley &rarr;</a>
+      <a class="tl" href="/projects/genesis/">How it works</a>
     </div>
   </section>
 
@@ -50,18 +50,19 @@ import Base from '../../layouts/Base.astro';
       <p class="noscript">
         The days are generated in the browser, so this list needs JavaScript. Nothing is lost if
         you&rsquo;d rather not: <a href="/projects/genesis/">the Genesis project page</a> describes
-        exactly how a date becomes a valley, and <a href="/#projects">the project list</a> has
+        exactly how a date becomes a valley, and <a href="/#work">the project list</a> has
         every project in plain form.
       </p>
     </noscript>
   </section>
 
   <p class="back-row"><a class="back" href="/genesis/">&larr; The valley</a></p>
+  </div>
 </Base>
 
 <style>
   .intro {
-    padding-top: 2.5rem;
+    padding-top: 3rem;
     margin-bottom: 2.6rem;
   }
 
@@ -74,7 +75,7 @@ import Base from '../../layouts/Base.astro';
   }
 
   .local a {
-    color: var(--ink-soft);
+    color: var(--muted);
   }
 
   .local a:hover {
@@ -82,27 +83,24 @@ import Base from '../../layouts/Base.astro';
   }
 
   .kicker {
-    margin: 0 0 0.3rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--teal);
+    margin: 0 0 0.5rem;
   }
 
   h1 {
-    margin: 0 0 0.7rem;
+    margin: 0 0 1rem;
+    font-size: clamp(40px, 30px + 2.6vw, 56px);
   }
 
   .lede {
     margin: 0 0 0.9rem;
     max-width: 46rem;
-    color: var(--ink-soft);
+    color: var(--muted);
   }
 
   .intro-actions {
     display: flex;
-    gap: 0.6rem;
+    align-items: center;
+    gap: 0.6rem 1.6rem;
     flex-wrap: wrap;
     margin-top: 1.2rem;
   }
@@ -124,7 +122,6 @@ import Base from '../../layouts/Base.astro';
   }
 
   .back-row {
-    margin-top: 3rem;
-    font-weight: 500;
+    margin: 3rem 0 2rem;
   }
 </style>

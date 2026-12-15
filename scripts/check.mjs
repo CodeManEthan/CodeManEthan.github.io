@@ -1,7 +1,8 @@
 // Build checks, run after `astro build`: no island on the first page, the copy
 // sweep, the contrast floors and token equality, the preview tags on every
 // emitted page with their images present under dist/, no noindex page in the
-// sitemap, and the image checks (alt text, referenced files, headshot sizes).
+// sitemap, the image checks (alt text, referenced files, portrait sizes), and
+// self-hosted fonts (no page or stylesheet asks Google Fonts for anything).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -109,7 +110,7 @@ for (const name of readdirSync(DIST).filter((n) => /^sitemap-.*\.xml$/.test(n)))
 }
 console.log(`   ${urls} URL(s) checked`);
 
-console.log('6. images: alt text, files present, headshot sizes');
+console.log('6. images: alt text, files present, portrait sizes');
 const PROJECTS = join(ROOT, 'src', 'content', 'projects');
 const titles = new Set();
 const referenced = new Set(['/Ethan-Plunk-Resume.pdf']);
@@ -121,10 +122,10 @@ for (const name of readdirSync(PROJECTS).filter((n) => n.endsWith('.md'))) {
   };
   const title = field('title');
   if (title) titles.add(title);
-  for (const k of ['image', 'screenshot']) {
+  for (const k of ['image', 'screenshot', 'headerImage']) {
     const v = field(k);
     if (!v) continue;
-    if (!field('alt')) fail(`projects/${name}: has ${k} but no alt`);
+    if (!field(k === 'headerImage' ? 'headerAlt' : 'alt')) fail(`projects/${name}: has ${k} but no ${k === 'headerImage' ? 'headerAlt' : 'alt'}`);
     if (v.startsWith('/')) referenced.add(v);
   }
 }
@@ -148,12 +149,28 @@ for (const file of scanned) {
 for (const p of referenced) {
   if (!existsSync(join(DIST, decodeURIComponent(p)))) fail(`referenced file not in dist: ${p}`);
 }
-for (const [file, limit] of [['headshot.webp', 100_000], ['headshot-sm.webp', 30_000]]) {
+// The hero portraits: the card and the split photo stay under 100 KB, the round face under 30 KB.
+for (const [file, limit] of [['hero-card.webp', 100_000], ['hero-split.webp', 100_000], ['hero-face.webp', 30_000]]) {
   const p = join(DIST, file);
   if (!existsSync(p)) fail(`dist/${file} missing`);
   else if (statSync(p).size >= limit) fail(`dist/${file} is ${statSync(p).size} bytes, limit ${limit}`);
 }
 console.log(`   ${referenced.size} file(s), ${scanned.length} page(s) checked`);
+
+console.log('7. fonts are self-hosted');
+const googleFonts = /fonts\.(googleapis|gstatic)\.com/;
+let assets = 0;
+for (const file of [...htmlFiles(DIST), ...(function* css(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) yield* css(p);
+    else if (name.endsWith('.css')) yield p;
+  }
+})(DIST)]) {
+  assets++;
+  if (googleFonts.test(readFileSync(file, 'utf8'))) fail(`${relative(DIST, file)} refers to Google Fonts`);
+}
+console.log(`   ${assets} page(s) and stylesheet(s) checked`);
 
 console.log(failures ? `\ncheck: ${failures} failure(s)` : '\ncheck: all green');
 process.exit(failures ? 1 : 0);

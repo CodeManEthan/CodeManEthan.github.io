@@ -12,14 +12,14 @@ BASE = ROOT / "src" / "layouts" / "Base.astro"
 
 # (foreground token, background token, floor)
 PAIRS = [
-    ("--ink", "--bg", 4.5),
-    ("--ink-soft", "--bg", 4.5),
-    ("--teal", "--bg", 4.5),
-    ("--teal-ink", "--teal", 4.5),
+    ("--ink", "--page", 4.5),
+    ("--muted", "--page", 4.5),
+    ("--accent", "--page", 4.5),
     ("--ink", "--surface", 4.5),
-    ("--ink-soft", "--surface", 4.5),
-    ("--teal", "--surface", 4.5),
-    ("--border", "--bg", 3.0),
+    ("--muted", "--surface", 4.5),
+    ("--accent", "--surface", 4.5),
+    ("--page", "--ink", 4.5),      # white text on the filled button
+    ("--open", "--page", 3.0),     # the open-to-work dot, a non-text mark beside its own words
 ]
 
 

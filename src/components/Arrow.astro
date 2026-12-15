@@ -1,0 +1,29 @@
+---
+/**
+ * The small arrow after a text link: up-right for a link that leaves the site,
+ * right for one that stays on it. Decorative: the link text says where it goes.
+ */
+interface Props {
+  size?: number;
+  dir?: 'out' | 'on';
+}
+const { size = 13, dir = 'out' } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  class="arrow"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round">
+  {dir === 'out' ? (
+    <Fragment><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></Fragment>
+  ) : (
+    <Fragment><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></Fragment>
+  )}
+</svg>

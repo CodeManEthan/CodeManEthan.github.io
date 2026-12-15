@@ -1,0 +1,155 @@
+---
+/**
+ * One project on /projects/: the running head, then a 300px framed picture on
+ * the left and the title, summary, tech and links on the right.
+ */
+import Arrow from './Arrow.astro';
+import Frame from './Frame.astro';
+import RunningHead from './RunningHead.astro';
+import { art, artAlt, detailUrl, number, projectLinks, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const { title, summary, tech, role, kind, year } = project.data;
+const href = detailUrl(project);
+const pic = art(project);
+const links = projectLinks(project);
+---
+
+<article class="mrow">
+  <RunningHead n={number(project)} title={title} kind={kind} year={year} />
+  <div class="mrow-body">
+    {pic && (
+      <div class="media">
+        <Frame src={pic} alt={artAlt(project)} href={href} eager={eager} sizes="(max-width: 700px) 100vw, 300px" />
+      </div>
+    )}
+    <div class="text">
+      <h2 class="title">
+        <a href={href}>{title}<span class="ar" aria-hidden="true">→</span></a>
+      </h2>
+      {role && <p class="role">{role}</p>}
+      <p class="summary">{summary}</p>
+      <p class="tech"><span class="sr-only">Built with </span>{tech.join('\u00a0/ ')}</p>
+      <div class="links">
+        {links.map((l) => (
+          <a class="tl" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            {l.label}<Arrow dir={l.external ? 'out' : 'on'} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .mrow {
+    padding-bottom: 56px;
+  }
+
+  .mrow-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 40px;
+    padding-top: 28px;
+  }
+
+  .media {
+    flex: 0 1 300px;
+    min-width: 0;
+  }
+
+  .text {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .title a {
+    color: var(--ink);
+  }
+
+  .ar {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 0.65em;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    vertical-align: 0.1em;
+  }
+
+  .mrow:hover .ar,
+  .title a:focus-visible .ar {
+    opacity: 1;
+    transform: none;
+  }
+
+  .role {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .summary {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 66ch;
+  }
+
+  .tech {
+    font-family: var(--font-code);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: -6px;
+  }
+
+  .links .tl {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .media :global(.shot) {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .mrow:hover .media :global(.shot) {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ar {
+      transform: none;
+    }
+
+    .mrow:hover .media :global(.shot) {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .media {
+      flex-basis: 100%;
+    }
+  }
+</style>

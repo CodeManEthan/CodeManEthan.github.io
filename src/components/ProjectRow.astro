@@ -1,0 +1,171 @@
+---
+/**
+ * One project on the Selected work list: the running head, then the text on the
+ * left and the framed screenshot on the right. On hover the screenshot lifts and
+ * an arrow slides onto the title; both stay still under reduced motion.
+ */
+import Arrow from './Arrow.astro';
+import Frame from './Frame.astro';
+import RunningHead from './RunningHead.astro';
+import { art, artAlt, detailUrl, number, projectLinks, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const { title, summary, tech, role, note, kind, year } = project.data;
+const href = detailUrl(project);
+const pic = art(project);
+const links = projectLinks(project);
+---
+
+<article class="row">
+  <RunningHead n={number(project)} title={title} kind={kind} year={year} />
+  <div class="row-body">
+    <div class="text">
+      <h3 class="title">
+        <a href={href}>{title}<span class="ar" aria-hidden="true">→</span></a>
+      </h3>
+      {role && <p class="role">{role}</p>}
+      {note && <p class="note">{note}</p>}
+      <p class="summary">{summary}</p>
+      <p class="tech"><span class="sr-only">Built with </span>{tech.join('\u00a0/ ')}</p>
+      <div class="links">
+        {links.map((l) => (
+          <a class="tl" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            {l.label}<Arrow dir={l.external ? 'out' : 'on'} />
+          </a>
+        ))}
+      </div>
+    </div>
+    {pic && (
+      <div class="media">
+        <Frame src={pic} alt={artAlt(project)} href={href} eager={eager} sizes="(max-width: 900px) 100vw, 600px" />
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .row {
+    padding-bottom: 72px;
+  }
+
+  .row-body {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: flex-start;
+    gap: 28px 56px;
+    padding-top: 40px;
+  }
+
+  .text {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .media {
+    flex: 1.2 1 440px;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: clamp(34px, 28px + 1.4vw, 44px);
+    line-height: 1.1;
+    font-weight: 500;
+  }
+
+  .title a {
+    color: var(--ink);
+  }
+
+  .ar {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 0.6em;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    vertical-align: 0.12em;
+  }
+
+  .row:hover .ar,
+  .title a:focus-visible .ar {
+    opacity: 1;
+    transform: none;
+  }
+
+  .role {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .note {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: -4px;
+  }
+
+  .summary {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  .tech {
+    font-family: var(--font-code);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: -4px;
+  }
+
+  .links .tl {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .media :global(.shot) {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .row:hover .media :global(.shot) {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ar {
+      transform: none;
+    }
+
+    .row:hover .media :global(.shot) {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .row {
+      padding-bottom: 56px;
+    }
+
+    .row-body {
+      padding-top: 24px;
+      gap: 24px;
+    }
+  }
+</style>

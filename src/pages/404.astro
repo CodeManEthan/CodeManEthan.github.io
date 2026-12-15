@@ -1,42 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
 ---
 
 <Base title="Not found · Ethan Plunk" description="There is no page at this address." noindex>
-  <section class="nf">
+  <section class="wrap nf">
     <p class="kicker">404</p>
     <h1>Not found</h1>
-    <p>There is no page at this address.</p>
-    <div class="actions">
-      <a class="btn primary" href="/">Home</a>
-      <a class="btn" href="/#projects">Projects</a>
+    <p class="line">There is no page at this address. It may have moved when the site changed.</p>
+    <div class="links">
+      <a class="tl" href="/#work">Selected work<Arrow dir="on" /></a>
+      <a class="tl" href="/projects/">More projects<Arrow dir="on" /></a>
     </div>
   </section>
 </Base>
 
 <style>
   .nf {
-    max-width: 46rem;
-    margin: 3rem auto 0;
+    padding-top: 112px;
+    padding-bottom: 128px;
   }
 
-  .kicker {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 0.6rem;
+  h1 {
+    margin-top: 16px;
+    font-size: clamp(48px, 32px + 4vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
-  .nf p {
-    color: var(--ink-soft);
-    margin-top: 0.6rem;
+  .line {
+    margin-top: 18px;
+    max-width: 46ch;
+    font-size: 18px;
+    color: var(--muted);
   }
 
-  .actions {
+  .links {
     display: flex;
-    gap: 0.6rem;
-    margin-top: 1.4rem;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin-top: 20px;
+  }
+
+  .links .tl {
+    font-weight: 600;
+  }
+
+  @media (max-width: 560px) {
+    .nf {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
   }
 </style>

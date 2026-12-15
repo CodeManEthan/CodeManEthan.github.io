@@ -16,6 +16,8 @@
     "@astrojs/react": "^6.0.1",
     "@astrojs/sitemap": "3.7.4",
     "@codemanethan/genesis": "github:CodeManEthan/genesis",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@types/react": "^19.2.17",

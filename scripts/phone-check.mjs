@@ -2,10 +2,10 @@
 //
 //   node scripts/phone-check.mjs http://localhost:4392
 //
-// Loads / and every /projects/<slug>/ at 360, 390, 820 and 1440 wide and fails on:
+// Loads /, /projects/ and every /projects/<slug>/ at 360, 390, 820 and 1440 wide and fails on:
 //   - horizontal scroll (the page is wider than the viewport),
-//   - a hidden Projects link in the header below 480 wide,
-//   - a hero with no visible headshot, at any width (the / page only).
+//   - a header link (Work, More projects, About, Résumé) hidden or off-screen at any width,
+//   - a hero with no visible portrait, at any width (the / page only).
 // Slugs come from src/content/projects/. Needs Chrome at /usr/bin/google-chrome, so it
 // isn't part of CI; run it against `astro preview` before a push.
 import fs from 'node:fs';
@@ -24,7 +24,8 @@ const slugs = fs
   .filter((f) => f.endsWith('.md'))
   .map((f) => path.basename(f, '.md'))
   .sort();
-const paths = ['/', ...slugs.map((s) => `/projects/${s}/`)];
+const paths = ['/', '/projects/', ...slugs.map((s) => `/projects/${s}/`)];
+const NAV = ['Work', 'More projects', 'About', 'Résumé'];
 
 const browser = await puppeteer.launch({
   executablePath: '/usr/bin/google-chrome',
@@ -61,15 +62,16 @@ try {
           );
         };
         const doc = document.documentElement;
-        const projects = [...document.querySelectorAll('.site-header a')].find(
-          (a) => a.textContent.trim() === 'Projects'
-        );
+        const navLinks = [...document.querySelectorAll('.site-header nav a')];
+        const hiddenNav = navLinks.filter((a) => !visible(a)).map((a) => a.textContent.trim());
+        const navNames = navLinks.map((a) => a.textContent.trim());
         const hero = document.querySelector('.hero');
         const photo = hero && hero.querySelector('img');
         return {
           scrollWidth: doc.scrollWidth,
           clientWidth: doc.clientWidth,
-          projectsVisible: visible(projects),
+          hiddenNav,
+          navNames,
           hasHero: Boolean(hero),
           photoVisible: Boolean(photo) && visible(photo) && photo.complete && photo.naturalWidth > 0,
           photoSrc: photo ? photo.currentSrc.replace(location.origin, '') : '',
@@ -78,11 +80,13 @@ try {
       });
 
       if (r.scrollWidth > r.clientWidth) problems.push(`horizontal scroll (${r.scrollWidth} > ${r.clientWidth})`);
-      if (width < 480 && !r.projectsVisible) problems.push('header Projects link hidden');
+      const missing = NAV.filter((n) => !r.navNames.includes(n));
+      if (missing.length) problems.push(`header link missing: ${missing.join(', ')}`);
+      if (r.hiddenNav.length) problems.push(`header link hidden or off-screen: ${r.hiddenNav.join(', ')}`);
       if (p === '/' && !r.hasHero) problems.push('no hero');
-      if (p === '/' && r.hasHero && !r.photoVisible) problems.push('hero headshot not visible');
+      if (p === '/' && r.hasHero && !r.photoVisible) problems.push('hero portrait not visible');
 
-      const extra = p === '/' && r.photoVisible ? `  headshot ${r.photoSize} ${r.photoSrc}` : '';
+      const extra = p === '/' && r.photoVisible ? `  portrait ${r.photoSize} ${r.photoSrc}` : '';
       if (problems.length) {
         failures++;
         console.log(`FAIL ${width} ${p}: ${problems.join('; ')}`);
